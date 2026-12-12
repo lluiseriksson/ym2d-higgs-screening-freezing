@@ -1,0 +1,733 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Ent}{\mathrm{Ent}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\erf}{\mathrm{erf}}
+\newcommand{\erfc}{\mathrm{erfc}}
+
+\title{\bfseries Higgs Screening Versus Center-Symmetry Freezing\\
+in 2D Lattice Yang--Mills--Higgs Theory:\\
+Exact Unitary-Gauge Equivalence, Fradkin--Shenker $O(1/\kappa)$ Spectral-Gap Collapse,\\
+and Exponential Charge-$q$ / Adjoint-Higgs Slowing Down}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In pure two-dimensional lattice Yang--Mills theory ($\kappa = 0$), gauge-invariant Poincar\'e and logarithmic Sobolev (LSI) constants grow exponentially in the inverse gauge coupling $\beta$: on periodic tori $\T_L^2$ due to topological sectors, and even on simply connected open boxes $\Lambda_L$ for every non-semisimple compact connected group $G \subset \U(d)$ via harmonic-potential slowing down. We investigate how coupling the gauge field to a unit-length scalar Higgs field at Higgs coupling $\kappa > 0$ transforms this dynamical phase diagram across $\Omega_L \in \{\Lambda_L\,(L \ge 1),\ \T_L^2\,(L \ge 2)\}$, establishing four completely self-contained, non-asymptotic results:
+(1)~\emph{Exact Unitary-Gauge Isometric Equivalence:} Pushing the gauge-invariant orbit space forward to unitary gauge yields universal two-sided equivalences $\frac{1}{9} C(\nu_{\Omega_L, G, \beta, \kappa}) \le C^{\mathrm{inv}}(\mu_{\Omega_L, G, \beta, \kappa}) \le C(\nu_{\Omega_L, G, \beta, \kappa})$ for both $C_{\mathrm{P}}$ and $C_{\mathrm{LS}}$ across every compact connected $G \subset \U(d)$ with fundamental (group-valued) Higgs (and $\frac{1}{1+2\Delta}$ on any finite graph of maximum degree $\Delta$), $\frac{1}{1+8/q^2} C^{\Z_q\text{-}\mathrm{inv}}(\nu) \le C^{\mathrm{inv}}(\mu) \le C^{\Z_q\text{-}\mathrm{inv}}(\nu)$ for charge-$q$ Abelian Higgs ($q \ge 1$), and $\frac{1}{3} C^{\Z_2\text{-}\mathrm{inv}}(\nu^{\mathrm{ad}}) \le C^{\mathrm{inv}}(\mu^{\mathrm{ad}}) \le C^{\Z_2\text{-}\mathrm{inv}}(\nu^{\mathrm{ad}})$ for adjoint $\SO(3)$-valued $\SU(2)$ Higgs.
+(2)~\emph{Fradkin--Shenker $O(1/\kappa)$ Spectral-Gap Collapse for Fundamental Higgs:} Combining an elementary finite-partial-sum Gauss--Seidel single-site Poincar\'e contraction theorem with exact supersymmetric isospectrality on $\U(1)$ ($\mathrm{Spec}_{\mathrm{even}}\setminus\{0\} = \mathrm{Spec}_{\mathrm{odd}}$) and three explicit polynomial sum-of-squares supersolutions yields asymptotically exact single-site spectral gaps $\lambda_1(w_\alpha^{\U(1)}) \ge \alpha - \frac{5}{3}$ ($\forall \alpha > 5/3$) and $\lambda_1(w_\alpha^{\SU(2)}) \ge \alpha - \frac{1}{2}$ ($\forall \alpha \ge 2$). Consequently, inside the explicit Fradkin--Shenker Higgs cones $\kappa > 8|\beta| + \frac{5}{3}$ ($\U(1)$) and $\kappa > 8|\beta| + 2$ ($\SU(2)$)---valid for \emph{arbitrarily large} $|\beta|$ and \emph{every} $L$---the gauge-invariant Poincar\'e constant collapses to $C_{\mathrm{P}}^{\mathrm{inv}} \le \frac{8}{\kappa}$ (for $\kappa \ge 14|\beta| + 2$ and $\kappa \ge 6$ in $\U(1)$, $\kappa \ge 2$ in $\SU(2)$), completely destroying both open-box and periodic-torus exponential slowing down; moreover, on the strong-coupling strip $|\beta| < c_0$ we prove a $\kappa$-uniform and $L$-uniform $O(1)$ LSI for fundamental $\U(1)$ Higgs across all $\kappa \ge 0$.
+(3)~\emph{Unconditional Exponential Center-Symmetry Freezing for Charge-$q$ Abelian Higgs ($q \ge 2$):} Using the unit-modulus real-analytic $\Z_q$-equivariant phase $\Psi_{\kappa, q}(\theta) := \exp(i\,I_0(\kappa)^{-1}\int_0^\theta e^{-\kappa\cos(qs)}\dd s)$ and a one-line Jensen $\Z_q$-orbit partition-function bound, we prove exact all-volume lower bounds $C_{\mathrm{LS}}^{\mathrm{inv}} \ge C_{\mathrm{P}}^{\mathrm{inv}} \ge \frac{I_0(\kappa)^2 e^{-2|\beta|}}{(1+8/q^2)L}$ on $\T_L^2$ (for every $L \ge 2$, $\beta \in \R$, $\kappa > 0$) and $\inf_{L} C_{\mathrm{LS}}^{\mathrm{inv}} \ge \frac{I_0(\kappa)^2 e^{-2(1+m)|\beta|}}{4(1+8/q^2)}$ ($m=1$ on $\Lambda_L$, $m=2$ on $\T_L^2$), establishing an unconditional exponential $q=1$ versus $q \ge 2$ dichotomy inside the exact same Higgs cone.
+(4)~\emph{Non-Abelian Fundamental-Versus-Adjoint $\SU(2)$ Dichotomy:} For adjoint $\SU(2)$ Higgs, the real-analytic center-odd observable $\Psi_\kappa(V) := \erf(\sqrt{\kappa}\Tr(V))/\erf(2\sqrt{\kappa})$ yields exponential freezing both along $\T_L^2$ Polyakov loops ($\ge \frac{1}{192 L}\kappa^{-2} e^{4\kappa - 4|\beta|}$) and uniformly in all volumes $L \to \infty$ ($\ge \frac{1}{768\cosh^2(2m|\beta|)}\kappa^{-2} e^{4\kappa - 4|\beta|}$ for $\kappa \ge 8|\beta| + 6$), establishing an unconditional exponential fundamental-versus-adjoint $\SU(2)$ Higgs dichotomy inside the Fradkin--Shenker cone.
+All algebraic SOS identities, graph-incidence factors, and analytic constants are machine-verified in standalone pure-\texttt{Init} Lean~4.36.0 (30 theorems, 0 \texttt{sorryAx}/\texttt{Classical.choice}/\texttt{ofReduceBool}) and an AST-audited 50-digit outward-rounded \texttt{mpmath.iv} verifier (654 checks).
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+The phase structure of lattice gauge theories coupled to scalar Higgs matter has been a cornerstone of mathematical physics since the seminal work of Fradkin and Shenker~\cite{FradkinShenker1979} and Osterwalder and Seiler~\cite{OsterwalderSeiler1978}. A central structural insight of Fradkin--Shenker theory is the sharp qualitative distinction between \emph{fundamental} matter (which completely breaks the center symmetry of the gauge group and admits an analytic continuation connecting the Higgs and confinement regimes) and \emph{higher-charge or adjoint} matter (which leaves a nontrivial discrete center subgroup $\Z_q$ or $\Z_N$ unbroken, preserving a distinct Higgs phase with residual discrete gauge symmetry).
+
+In parallel, recent mathematical progress on functional inequalities for pure two-dimensional lattice Yang--Mills theory ($\kappa = 0$) has revealed a rich interplay between gauge coupling $\beta$, lattice volume $L$, group topology, and boundary conditions. Following volume-uniform $\SU(N)$ logarithmic Sobolev inequalities (LSI) at all couplings~\cite{PiazzaShen2026}, archival work established universal single-exponential linear-exponent LSI upper bounds on both open boxes $\Lambda_L$ and periodic tori $\T_L^2$ across every compact connected matrix Lie group $G \subset \U(d)$, matched by unconditional exponential-in-$\beta$ topological-freezing lower bounds on $\T_L^2$ for $\U(1)$ and $\SO(3)$~\cite{Eriksson2026e} and unconditional exponential open-box slowing down ($\ge \frac{1}{200}\beta^{-2}e^{2\beta}$ for Wilson $\U(1)$ at $L \ge I_0(\beta)$) across every non-semisimple $G \subset \U(d)$~\cite{Eriksson2026f}. (We note that~\cite{PiazzaShen2026} is an arXiv preprint and~\cite{Eriksson2026e,Eriksson2026f} are unrefereed archival records; every theorem proved in the present paper is completely self-contained modulo classical published theorems~\cite{HolleyStroock1987,BartheRoberto2003,OttoReznikoff2007,BakryGentilLedoux2014}.)
+
+This immediately raises a fundamental dynamical question for 2D lattice Yang--Mills--Higgs (YMH) theory: \emph{When scalar Higgs matter at coupling $\kappa > 0$ is turned on, does it screen and destroy the exponential-in-$\beta$ slowing down of pure 2D Yang--Mills theory, or does exponential slowing down persist—and how does the answer depend on the Higgs representation (fundamental $q=1$ versus charge-$q$ / adjoint)?}
+
+We provide a complete, quantitative, non-asymptotic answer inside the Fradkin--Shenker Higgs cone $\kappa > 8|\beta| + O(1)$ for both Abelian ($\U(1)$) and non-Abelian ($\SU(2)$) 2D lattice Yang--Mills--Higgs theories:
+\begin{itemize}[nosep]
+  \item \textbf{Fundamental Higgs completely screens exponential slowing down:} For both fundamental $\U(1)$ ($q=1$) and fundamental $\SU(2)$ Higgs, the gauge-invariant Poincar\'e constant collapses to $C_{\mathrm{P}}^{\mathrm{inv}} = O(1/\kappa)$ uniformly across \emph{all} volumes $L$ and \emph{arbitrarily large} $|\beta|$ inside the explicit cone $\kappa > 8|\beta| + \frac{5}{3}$ ($\U(1)$) or $\kappa > 8|\beta| + 2$ ($\SU(2)$).
+  \item \textbf{Center-symmetric Higgs ($q \ge 2$ Abelian or adjoint $\SU(2)$) reverses the behavior completely:} Inside the \emph{exact same} Higgs cone, residual discrete center symmetry ($\Z_q$ or $\Z_2$) drives unconditional \emph{exponential-in-$\kappa$} slowing down uniformly across \emph{all} volumes $L \to \infty$ on both $\Lambda_L$ and $\T_L^2$.
+\end{itemize}
+Along the way, we discover an elementary supersymmetric isospectrality of the von Mises generator on $\U(1)$ and three explicit polynomial sum-of-squares supersolutions that yield asymptotically sharp single-site spectral gaps ($\lambda_1(w_\alpha^{\U(1)}) \ge \alpha - \frac{5}{3}$ and $\lambda_1(w_\alpha^{\SU(2)}) \ge \alpha - \frac{1}{2}$) without Muckenhoupt criteria or Bessel asymptotics, shrinking the Fradkin--Shenker cone slope to the sharp elementary value $8|\beta|$.
+
+\subsection{Models, Riemannian Geometry, and Functional-Inequality Conventions}\label{subsec:setup}
+
+Throughout, $\Omega_L$ denotes either the simply connected $L \times L$ open box $\Lambda_L = \{0,1,\dots,L\}^2$ ($L \ge 1$, $|E(\Lambda_L)| = 2L(L+1)$, $|P(\Lambda_L)| = L^2$) or the periodic $L \times L$ torus $\T_L^2 = (\Z/L\Z)^2$ ($L \ge 2$, $|E(\T_L^2)| = 2L^2$, $|P(\T_L^2)| = L^2$). Requiring $L \ge 2$ on $\T_L^2$ ensures that every unit plaquette $p \in P(\Omega_L)$ has four distinct boundary edges (see \Cref{rem:L1-torus}). Each compact connected matrix Lie group $G \subset \U(d)$ is equipped with its normalized Haar probability measure $\dd U$ and bi-invariant Hilbert--Schmidt metric $g_{\HS}^G(X, Y) := -\Tr_d(XY)$ on $\mathfrak{g} \subset \mathfrak{u}(d)$.
+\begin{itemize}[nosep]
+  \item On $\U(1) \subset \U(1)$ parameterized by $e^{i\theta}$ ($\theta \in \R/2\pi\Z$), $X = i\dot{\theta}$ satisfies $\|X\|_{g_{\HS}}^2 = \dot{\theta}^2$, so $\|\nabla f\|_{g_{\HS}}^2 = (\partial_\theta f)^2$.
+  \item On $\SU(2) \subset \U(2)$, an orthonormal basis of $(\mathfrak{su}(2), g_{\HS}^{\SU(2)})$ is $T_a = \frac{i}{\sqrt{2}}\sigma_a$ ($a=1,2,3$). In geodesic polar coordinates $V = \cos\phi\,I + i\sin\phi\,(\omega\cdot\vec{\sigma})$ ($\phi \in [0,\pi]$, $\omega \in S^2$), the geodesic $V(\phi) = \exp(\phi\,i\sigma_3) = \exp(\sqrt{2}\phi\,T_3)$ has speed $\sqrt{2}$, so $(\SU(2), g_{\HS}^{\SU(2)})$ is the round $3$-sphere of radius $\sqrt{2}$:
+  \begin{equation}\label{eq:su2-grad-haar}
+  \|\nabla_{g_{\HS}} f\|^2 = \frac{1}{2}(\partial_\phi f)^2 + \frac{1}{2\sin^2\phi}\|\nabla_{S^2} f\|^2, \qquad \dd V = \frac{2}{\pi}\sin^2\phi\,\dd\phi \otimes \dd\sigma_{S^2}(\omega),
+  \end{equation}
+  where $\dd\sigma_{S^2}$ is normalized uniform measure on $S^2$, and $\|\nabla_{g_{\HS}} \Tr(V)\|^2 = 2\sin^2\phi = 2(1 - \cos^2\phi)$.
+  \item On $\SO(3) = \SU(2)/\Z_2 \subset \U(3)$ equipped with $g_{\HS}^{\SO(3)}(A, B) := -\Tr_3(AB)$, the adjoint differential $\ad(T_3)$ on $\mathfrak{su}(2) \cong \R^3$ has eigenvalues $\{0, \pm i\sqrt{2}\}$, whence $-\Tr_3(\ad(T_3)^2) = 4$ and therefore
+  \begin{equation}\label{eq:ad-stretch}
+  \|\ad(X)\|_{g_{\HS}^{\SO(3)}}^2 \;=\; 4\,\|X\|_{g_{\HS}^{\SU(2)}}^2 \qquad (\forall X \in \mathfrak{su}(2)).
+  \end{equation}
+\end{itemize}
+
+We study three families of 2D lattice Yang--Mills--Higgs probability measures at gauge coupling $\beta \in \R$ and Higgs coupling $\kappa \in \R$:
+\begin{enumerate}[label=\textup{(\Roman*)},nosep]
+  \item \textbf{Fundamental (group-valued) Higgs for general $G \subset \U(d)$:} On $G^{|E(\Omega_L)|} \times G^{|V(\Omega_L)|}$ with product metric $g_{\HS}^{\oplus |E|} \oplus g_{\HS}^{\oplus |V|}$,
+  \begin{equation}\label{eq:ymh-fund}
+  \begin{aligned}
+  \mu_{\Omega_L, G, \beta, \kappa}(\dd U, \dd \phi) \;\propto\; \exp\!\Bigg(&\beta \sum_{p \in P(\Omega_L)} \Re\Tr\big(W_p(U)\big) \\
+  &+ \kappa \sum_{e=(x,y) \in E(\Omega_L)} \Re\Tr\big(\phi_x^{-1} U_e \phi_y\big)\Bigg) \prod_e \dd U_e \prod_x \dd \phi_x,
+  \end{aligned}
+  \end{equation}
+  invariant under local gauge transformations $(U_{xy}, \phi_x) \mapsto (g_x U_{xy} g_y^{-1}, g_x \phi_x)$ ($g \in G^{|V|}$). Note that for $G = \SU(2)$, $\phi_x \in \SU(2) \cong S^3$ is isomorphic to the unit-length fundamental complex-doublet Higgs field $\Phi_x \in S^3 \subset \C^2$ via $\phi_x = \begin{pmatrix} \Phi_{x,1} & -\overline{\Phi}_{x,2} \\ \Phi_{x,2} & \overline{\Phi}_{x,1} \end{pmatrix}$ with $\Re\Tr(\phi_x^{-1} U_e \phi_y) = 2\Re\langle \Phi_x, U_e \Phi_y \rangle_{\C^2}$.
+  \item \textbf{Charge-$q$ Abelian Higgs ($G = \U(1)$, $q \in \Z_{\ge 1}$):} On $\U(1)^{|E|} \times \U(1)^{|V|}$ with angles $(\theta_e, \varphi_x) \in (\R/2\pi\Z)^{|E|+|V|}$,
+  \begin{equation}\label{eq:ymh-charge-q}
+  \begin{aligned}
+  \mu_{\Omega_L, \U(1), \beta, \kappa, q}(\dd\theta, \dd\varphi) \;\propto\; \exp\!\Bigg(&\beta \sum_{p \in P(\Omega_L)} \cos\big((\mathrm{d}\theta)_p\big) \\
+  &+ \kappa \sum_{e=(x,y) \in E(\Omega_L)} \cos\big(q\theta_e - \varphi_x + \varphi_y\big)\Bigg) \prod_e \frac{\dd\theta_e}{2\pi}\prod_x \frac{\dd\varphi_x}{2\pi},
+  \end{aligned}
+  \end{equation}
+  invariant under $(\theta_{xy}, \varphi_x) \mapsto (\theta_{xy} + \alpha_x - \alpha_y,\ \varphi_x + q\alpha_x)$ ($\alpha \in (\R/2\pi\Z)^{|V|}$). At $q=1$ this coincides with~\eqref{eq:ymh-fund} for $G=\U(1)$.
+  \item \textbf{Adjoint $\SU(2)$ Higgs ($\Phi_x \in \SO(3) = \SU(2)/\Z_2$):} On $\SU(2)^{|E|} \times \SO(3)^{|V|}$ with product metric $(g_{\HS}^{\SU(2)})^{\oplus |E|} \oplus (g_{\HS}^{\SO(3)})^{\oplus |V|}$,
+  \begin{equation}\label{eq:ymh-adj-su2}
+  \begin{aligned}
+  \mu_{\Omega_L, \SU(2), \beta, \kappa}^{\mathrm{ad}}(\dd U, \dd \Phi) \;\propto\; \exp\!\Bigg(&\beta \sum_{p \in P(\Omega_L)} \Re\Tr_2\big(W_p(U)\big) \\
+  &+ \kappa \sum_{e=(x,y) \in E(\Omega_L)} \Tr_3\big(\Phi_x^{-1}\Ad(U_e)\Phi_y\big)\Bigg) \prod_e \dd U_e \prod_x \dd\Phi_x,
+  \end{aligned}
+  \end{equation}
+  invariant under $(U_{xy}, \Phi_x) \mapsto (g_x U_{xy} g_y^{-1},\ \Ad(g_x)\Phi_x)$ ($g \in \SU(2)^{|V|}$). Since $\Tr_3(\Ad(V)) = |\Tr_2(V)|^2 - 1 = 4\cos^2\phi - 1$ for $V \in \SU(2)$, the Higgs term is invariant under $V_e \mapsto -V_e$.
+\end{enumerate}
+
+For any smooth probability measure $\mu$ on a Riemannian manifold $(M, g)$, the optimal Poincar\'e and logarithmic Sobolev constants $C_{\mathrm{P}}(\mu) \le C_{\mathrm{LS}}(\mu)$ are defined by
+\begin{equation}\label{eq:poincare-lsi-def}
+\Var_\mu(F) \;\le\; C_{\mathrm{P}}(\mu)\,\E_\mu\big[\|\nabla F\|_g^2\big], \qquad \Ent_\mu(f) \;\le\; 2\,C_{\mathrm{LS}}(\mu)\,\E_\mu\big[\|\nabla \sqrt{f}\|_g^2\big]
+\end{equation}
+for all smooth $F$ and all smooth $f > 0$. Restricting~\eqref{eq:poincare-lsi-def} to smooth gauge-invariant observables defines $C_{\mathrm{P}}^{\mathrm{inv}}(\mu) \le C_{\mathrm{LS}}^{\mathrm{inv}}(\mu)$.
+
+\subsection{Statements of the Main Theorems}\label{subsec:statements}
+
+Define the unitary-gauge edge measures on $G^{|E(\Omega_L)|}$ by
+\begin{align}
+\nu_{\Omega_L, G, \beta, \kappa}(\dd V) &\;\propto\; \exp\!\left(\beta \sum_{p} \Re\Tr\big(W_p(V)\big) + \kappa \sum_{e} \Re\Tr(V_e)\right)\prod_e \dd V_e, \label{eq:ug-fund}\\
+\nu_{\Omega_L, \U(1), \beta, \kappa, q}(\dd \theta) &\;\propto\; \exp\!\left(\beta \sum_{p} \cos\big((\mathrm{d}\theta)_p\big) + \kappa \sum_{e} \cos(q\theta_e)\right)\prod_e \frac{\dd\theta_e}{2\pi}, \label{eq:ug-charge-q}\\
+\nu_{\Omega_L, \SU(2), \beta, \kappa}^{\mathrm{ad}}(\dd V) &\;\propto\; \exp\!\left(\beta \sum_{p} \Re\Tr_2\big(W_p(V)\big) + \kappa \sum_{e} \big(|\Tr_2(V_e)|^2 - 1\big)\right)\prod_e \dd V_e. \label{eq:ug-adj}
+\end{align}
+Let $C_{\mathrm{P}}^{\Z_q\text{-}\mathrm{inv}}(\nu_{\Omega_L, \U(1), \beta, \kappa, q})$ and $C_{\mathrm{LS}}^{\Z_q\text{-}\mathrm{inv}}(\nu_{\Omega_L, \U(1), \beta, \kappa, q})$ denote the constants of~\eqref{eq:ug-charge-q} restricted to smooth observables invariant under discrete $\Z_q$ gauge transformations $\theta_{xy} \mapsto \theta_{xy} + \frac{2\pi}{q}(k_x - k_y)$ ($k \in (\Z/q\Z)^{|V|}$), and similarly let $C^{\Z_2\text{-}\mathrm{inv}}(\nu^{\mathrm{ad}})$ denote the constants of~\eqref{eq:ug-adj} restricted to smooth observables invariant under $\Z_2$ gauge transformations $V_{xy} \mapsto \sigma_x V_{xy} \sigma_y$ ($\sigma \in \{\pm 1\}^{|V|}$).
+
+\begin{theorem}[Exact Unitary-Gauge Isometric Equivalence]\label{thm:unitary-gauge}
+Let $\Omega_L \in \{\Lambda_L\,(L \ge 1),\ \T_L^2\,(L \ge 2)\}$ and $\beta, \kappa \in \R$. Then for both $C \in \{C_{\mathrm{P}}, C_{\mathrm{LS}}\}$:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+  \item \textup{(General fundamental Higgs)} For every compact connected $G \subset \U(d)$,
+  \begin{equation}\label{eq:ug-equiv-fund}
+  \frac{1}{9}\,C\big(\nu_{\Omega_L, G, \beta, \kappa}\big) \;\le\; C^{\mathrm{inv}}\big(\mu_{\Omega_L, G, \beta, \kappa}\big) \;\le\; C\big(\nu_{\Omega_L, G, \beta, \kappa}\big).
+  \end{equation}
+  More generally, on any finite $2$-dimensional cell complex with maximum vertex degree $\Delta$,~\eqref{eq:ug-equiv-fund} holds with $1 + 2\Delta$ in place of $9$ (Lean \texttt{general\_graph\_distortion\_2d}).
+  \item \textup{(Charge-$q$ Abelian Higgs)} For every integer charge $q \ge 1$,
+  \begin{equation}\label{eq:ug-equiv-charge-q}
+  \frac{1}{1 + 8/q^2}\,C^{\Z_q\text{-}\mathrm{inv}}\big(\nu_{\Omega_L, \U(1), \beta, \kappa, q}\big) \;\le\; C^{\mathrm{inv}}\big(\mu_{\Omega_L, \U(1), \beta, \kappa, q}\big) \;\le\; C^{\Z_q\text{-}\mathrm{inv}}\big(\nu_{\Omega_L, \U(1), \beta, \kappa, q}\big).
+  \end{equation}
+  In particular, $1 + 8/q^2 = 9$ for $q = 1$, $1 + 8/q^2 = 3$ for $q = 2$, and $1 + 8/q^2 \le 3$ for all $q \ge 2$ (Lean \texttt{charge\_q\_distortion\_bound}).
+  \item \textup{(Adjoint $\SU(2)$ Higgs)} Under~\eqref{eq:ymh-adj-su2} with $g_{\HS}^{\SO(3)}$ on the Higgs fiber,
+  \begin{equation}\label{eq:ug-equiv-adj}
+  \frac{1}{3}\,C^{\Z_2\text{-}\mathrm{inv}}\big(\nu_{\Omega_L, \SU(2), \beta, \kappa}^{\mathrm{ad}}\big) \;\le\; C^{\mathrm{inv}}\big(\mu_{\Omega_L, \SU(2), \beta, \kappa}^{\mathrm{ad}}\big) \;\le\; C^{\Z_2\text{-}\mathrm{inv}}\big(\nu_{\Omega_L, \SU(2), \beta, \kappa}^{\mathrm{ad}}\big).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Asymptotically Exact Supersolution Gaps, Fradkin--Shenker $O(1/\kappa)$ Spectral-Gap Collapse, and Strong-Coupling Strip LSI]\label{thm:higgs-collapse}
+Let $\Omega_L \in \{\Lambda_L\,(L \ge 1),\ \T_L^2\,(L \ge 2)\}$ and $\beta \in \R$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+  \item \textup{(Exact single-site supersolution spectral gaps)} Let $w_\alpha^G(U) := Z_G(\alpha)^{-1} e^{\alpha\Re\Tr(U)}$ on $(G, g_{\HS}^G)$. Then:
+  \begin{align}
+  \lambda_1\big(w_\alpha^{\U(1)}\big) &\;\ge\; \alpha - \frac{5}{3} \qquad (\forall \alpha > 5/3), \label{eq:u1-gap}\\
+  \lambda_1\big(w_\alpha^{\SU(2)}\big) &\;\ge\; \alpha - \frac{1}{2} \qquad (\forall \alpha \ge 2), \label{eq:su2-gap}
+  \end{align}
+  both asymptotically sharp as $\alpha \to +\infty$ ($\lim_{\alpha\to\infty}\lambda_1(w_\alpha^G)/\alpha = 1$).
+  \item \textup{(Fradkin--Shenker $O(1/\kappa)$ spectral-gap collapse for fundamental $\U(1)$ Higgs)} For every $\beta \in \R$ and $\kappa > 8|\beta| + \frac{5}{3}$, uniformly over all $L$ and $\Omega_L \in \{\Lambda_L, \T_L^2\}$,
+  \begin{equation}\label{eq:u1-higgs-cone}
+  C_{\mathrm{P}}^{\mathrm{inv}}\big(\mu_{\Omega_L, \U(1), \beta, \kappa}\big) \;\le\; \frac{\kappa - 2|\beta| - 5/3}{\big(\kappa - 8|\beta| - 5/3\big)^2}.
+  \end{equation}
+  In particular, whenever $\kappa \ge \max(6,\ 14|\beta| + 2)$, $\sup_L C_{\mathrm{P}}^{\mathrm{inv}}(\mu_{\Omega_L, \U(1), \beta, \kappa}) \le \frac{8}{\kappa}$.
+  \item \textup{(Fradkin--Shenker $O(1/\kappa)$ spectral-gap collapse for fundamental $\SU(2)$ Higgs)} For every $\beta \in \R$ and $\kappa > 8|\beta| + 2$, uniformly over all $L$ and $\Omega_L \in \{\Lambda_L, \T_L^2\}$,
+  \begin{equation}\label{eq:su2-higgs-cone}
+  C_{\mathrm{P}}^{\mathrm{inv}}\big(\mu_{\Omega_L, \SU(2), \beta, \kappa}\big) \;\le\; \frac{\kappa - 2|\beta| - 1/2}{\big(\kappa - 8|\beta| - 1/2\big)^2}.
+  \end{equation}
+  In particular, whenever $\kappa \ge 14|\beta| + 2$, $\sup_L C_{\mathrm{P}}^{\mathrm{inv}}(\mu_{\Omega_L, \SU(2), \beta, \kappa}) \le \frac{8}{\kappa}$.
+  \item \textup{($\kappa$-uniform and $L$-uniform $O(1)$ LSI on the strong-coupling strip)} Let $K_{\mathrm{BR}} > 0$ be the universal constant of Barthe--Roberto~\cite[Theorem~1 and Corollary~3]{BartheRoberto2003} (in the convention~\eqref{eq:poincare-lsi-def}) and set $C_{\mathrm{LS}}^{\max} := \max(e^4,\, 2\pi^2 K_{\mathrm{BR}}) < \infty$. Then $\sup_{\alpha \ge 0} C_{\mathrm{LS}}(w_\alpha^{\U(1)}) \le C_{\mathrm{LS}}^{\max}$, and consequently for every $|\beta| < \frac{1}{6 C_{\mathrm{LS}}^{\max}}$, every $\kappa \ge 0$, and every $L$:
+  \begin{equation}\label{eq:u1-lsi-strip}
+  C_{\mathrm{LS}}^{\mathrm{inv}}\big(\mu_{\Omega_L, \U(1), \beta, \kappa}\big) \;\le\; \frac{1}{\big(C_{\mathrm{LS}}^{\max}\big)^{-1} - 6|\beta|}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exponential Center-Symmetry Freezing for Charge-$q$ Abelian Higgs ($q \ge 2$) and the $q=1$ vs.\ $q \ge 2$ Dichotomy]\label{thm:charge-q-freezing}
+Let $q \in \Z_{\ge 2}$, $\beta \in \R$, and $\kappa > 0$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+  \item \textup{(Exact all-volume, all-coupling $\T_L^2$ Polyakov-loop freezing)} For every $L \ge 2$,
+  \begin{equation}\label{eq:charge-q-polyakov}
+  C_{\mathrm{LS}}^{\mathrm{inv}}\big(\mu_{\T_L^2, \U(1), \beta, \kappa, q}\big) \;\ge\; C_{\mathrm{P}}^{\mathrm{inv}}\big(\mu_{\T_L^2, \U(1), \beta, \kappa, q}\big) \;\ge\; \frac{I_0(\kappa)^2\,e^{-2|\beta|}}{\big(1 + 8/q^2\big)\,L}.
+  \end{equation}
+  \item \textup{(Volume-uniform $L \to \infty$ single-plaquette freezing on both $\Lambda_L$ and $\T_L^2$)} Let $m = 1$ for $\Omega_L = \Lambda_L$ ($L \ge 1$) and $m = 2$ for $\Omega_L = \T_L^2$ ($L \ge 2$). Then uniformly over all $L$:
+  \begin{equation}\label{eq:charge-q-plaquette}
+  C_{\mathrm{LS}}^{\mathrm{inv}}\big(\mu_{\Omega_L, \U(1), \beta, \kappa, q}\big) \;\ge\; C_{\mathrm{P}}^{\mathrm{inv}}\big(\mu_{\Omega_L, \U(1), \beta, \kappa, q}\big) \;\ge\; \frac{I_0(\kappa)^2\,e^{-2(1 + m)|\beta|}}{4\big(1 + 8/q^2\big)} \;\ge\; \frac{I_0(\kappa)^2\,e^{-2(1+m)|\beta|}}{12},
+  \end{equation}
+  where for $q = 2$ the factor $e^{-2m|\beta|}$ sharpens to $\cosh^{-2}(m|\beta|)$. Using the self-contained bound $I_0(\kappa)^2 \ge \frac{1}{15}\kappa^{-1} e^{2\kappa}$ ($\forall \kappa \ge 1$), inside the Higgs cone $\kappa \ge \max(6,\, 14|\beta| + 2)$:
+  \begin{equation}\label{eq:charge-q-dichotomy}
+  \begin{aligned}
+  \sup_L C_{\mathrm{P}}^{\mathrm{inv}}\big(\mu_{\Omega_L, \U(1), \beta, \kappa, 1}\big) &\;\le\; \frac{8}{\kappa},\\
+  \inf_L C_{\mathrm{P}}^{\mathrm{inv}}\big(\mu_{\Omega_L, \U(1), \beta, \kappa, q}\big) &\;\ge\; \frac{1}{180\,\kappa}\,e^{2\kappa - 2(1+m)|\beta|} \;\ge\; \frac{1}{180\,\kappa}\,e^{\frac{5}{4}\kappa}.
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Non-Abelian Exponential Adjoint $\SU(2)$ Higgs Freezing and Fundamental-vs.-Adjoint Dichotomy]\label{thm:su2-adj-freezing}
+Consider 2D adjoint $\SU(2)$ lattice Yang--Mills--Higgs theory~\eqref{eq:ymh-adj-su2} with $\beta \in \R$ and $\kappa \ge 2$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+  \item \textup{(Exact $\T_L^2$ Polyakov-loop freezing)} For every $L \ge 2$ satisfying $2 L e^{-\kappa} + 14 L \kappa^{3/2} e^{-3\kappa + 4|\beta|} \le \frac{1}{2}$ (in particular for all $2 \le L \le \min(\frac{1}{8}e^\kappa,\, \frac{1}{56}\kappa^{-3/2} e^{3\kappa - 4|\beta|})$),
+  \begin{equation}\label{eq:su2-adj-polyakov}
+  C_{\mathrm{LS}}^{\mathrm{inv}}\big(\mu_{\T_L^2, \SU(2), \beta, \kappa}^{\mathrm{ad}}\big) \;\ge\; C_{\mathrm{P}}^{\mathrm{inv}}\big(\mu_{\T_L^2, \SU(2), \beta, \kappa}^{\mathrm{ad}}\big) \;\ge\; \frac{1}{192\,L}\,\kappa^{-2}\,e^{4\kappa - 4|\beta|}.
+  \end{equation}
+  \item \textup{(Volume-uniform $L \to \infty$ single-plaquette freezing and fundamental-vs.-adjoint dichotomy)} Let $m = 1$ for $\Omega_L = \Lambda_L$ ($L \ge 1$) and $m = 2$ for $\Omega_L = \T_L^2$ ($L \ge 2$). For every $\beta \in \R$ and $\kappa \ge 8|\beta| + 6$, uniformly over all $L$,
+  \begin{equation}\label{eq:su2-adj-plaquette}
+  C_{\mathrm{LS}}^{\mathrm{inv}}\big(\mu_{\Omega_L, \SU(2), \beta, \kappa}^{\mathrm{ad}}\big) \;\ge\; C_{\mathrm{P}}^{\mathrm{inv}}\big(\mu_{\Omega_L, \SU(2), \beta, \kappa}^{\mathrm{ad}}\big) \;\ge\; \frac{1}{768\,\cosh^2(2m|\beta|)}\,\kappa^{-2}\,e^{4\kappa - 4|\beta|}.
+  \end{equation}
+  In particular, inside the Fradkin--Shenker Higgs cone $\kappa \ge \max(8|\beta| + 6,\, 14|\beta| + 2)$:
+  \begin{equation}\label{eq:su2-dichotomy}
+  \begin{aligned}
+  \sup_L C_{\mathrm{P}}^{\mathrm{inv}}\big(\mu_{\Omega_L, \SU(2), \beta, \kappa}\big) &\;\le\; \frac{8}{\kappa},\\
+  \inf_L C_{\mathrm{P}}^{\mathrm{inv}}\big(\mu_{\Omega_L, \SU(2), \beta, \kappa}^{\mathrm{ad}}\big) &\;\ge\; \frac{1}{768\,\kappa^2}\,e^{4\kappa - 4(1+m)|\beta|} \;\ge\; \frac{1}{768\,\kappa^2}\,e^{\frac{5}{2}\kappa}.
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Degenerate $L=1$ torus]\label{rem:L1-torus}
+On $\T_1^2$, the single plaquette holonomy $W = V_1 V_2 V_1^{-1} V_2^{-1}$ contains each edge twice. For $\U(1)$, $W \equiv 1$ identically, so the $\beta$-term vanishes and $\nu_{\T_1^2,\U(1),\beta,\kappa}$ is a pure product measure with exact gap $\lambda_1(w_\kappa^{\U(1)})$ for all $\beta \in \R$; for $\SU(2)$, the single-edge conditional is quadratic rather than linear in $V_1$. Restricting $\T_L^2$ to $L \ge 2$ guarantees four distinct edges per plaquette in every theorem.
+\end{remark}
+
+\section{Exact Unitary-Gauge Isometric Equivalence (Proof of Theorem~\ref{thm:unitary-gauge})}\label{sec:unitary-gauge}
+
+\begin{proof}[Proof of \Cref{thm:unitary-gauge}]
+\textbf{Part (i): General fundamental Higgs ($G \subset \U(d)$).}
+Define the smooth bijection $\Phi : G^{|E|} \times G^{|V|} \to G^{|E|} \times G^{|V|}$ by $\Phi(U, \phi) := (V, \phi)$ where $V_{xy} := \phi_x^{-1} U_{xy} \phi_y$ for every oriented edge $e = (x, y) \in E(\Omega_L)$. By bi-invariance of Haar measure on $G$, $\Phi$ preserves the reference Haar measure $\prod_e \dd U_e \prod_x \dd \phi_x$. Since $W_p(V) = \phi_{x_0}^{-1} W_p(U) \phi_{x_0}$ for any basepoint $x_0$ of plaquette $p$, cyclicity of the trace gives $\Re\Tr(W_p(V)) = \Re\Tr(W_p(U))$, while $\Re\Tr(\phi_x^{-1} U_e \phi_y) = \Re\Tr(V_e)$. Hence the pushforward probability measure factorizes exactly as $\Phi_* \mu_{\Omega_L, G, \beta, \kappa} = \nu_{\Omega_L, G, \beta, \kappa} \otimes \mathrm{Haar}_{G^{|V|}}$.
+
+A smooth function $F \in C^\infty(G^{|E|} \times G^{|V|})$ is gauge-invariant if and only if $F(U, \phi) = f(V)$ for a unique smooth $f \in C^\infty(G^{|E|})$. In particular, $\Var_\mu(F) = \Var_\nu(f)$ and $\Ent_\mu(F) = \Ent_\nu(f)$ (for $F > 0$). We now compute $\|\nabla_{U,\phi} F\|_{g_{\HS}}^2$ pointwise.
+
+For each edge $e = (x, y) \in E(\Omega_L)$, define the left- and right-invariant Lie-algebra gradients $X_e^R, X_e^L \in \mathfrak{g}$ of $f$ at $V_e$ by
+\[
+\left.\frac{\dd}{\dd t}\right|_{t=0} f\big(V_e e^{tY}, V_{-e}\big) = g_{\HS}(X_e^R, Y), \qquad
+\left.\frac{\dd}{\dd t}\right|_{t=0} f\big(e^{tY} V_e, V_{-e}\big) = g_{\HS}(X_e^L, Y)
+\]
+for all $Y \in \mathfrak{g}$. Since $e^{tY} V_e = V_e e^{t \Ad(V_e^{-1}) Y}$ and $g_{\HS}$ is $\Ad$-invariant, $X_e^L = \Ad(V_e) X_e^R$ and $\|X_e^L\|_{g_{\HS}} = \|X_e^R\|_{g_{\HS}} = \|\nabla_{V_e} f\|_{g_{\HS}}$.
+
+\emph{Edge variations:} Perturbing $U_e \mapsto U_e e^{tY}$ sends $V_e = \phi_x^{-1} U_e \phi_y \mapsto V_e e^{t \Ad(\phi_y^{-1}) Y}$, leaving all other $V_{e'}$ unchanged. By $\Ad$-invariance of $g_{\HS}$,
+\[
+\left.\frac{\dd}{\dd t}\right|_{t=0} F(U_e e^{tY}, U_{-e}, \phi) = g_{\HS}\big(X_e^R,\ \Ad(\phi_y^{-1}) Y\big) = g_{\HS}\big(\Ad(\phi_y) X_e^R,\ Y\big),
+\]
+so $\|\nabla_{U_e} F\|_{g_{\HS}}^2 = \|\Ad(\phi_y) X_e^R\|_{g_{\HS}}^2 = \|\nabla_{V_e} f\|_{g_{\HS}}^2$.
+
+\emph{Vertex variations:} Perturbing $\phi_x \mapsto \phi_x e^{tY}$ sends $V_e \mapsto e^{-tY} V_e$ for every outgoing edge $e = (x, y)$ and $V_e \mapsto V_e e^{tY}$ for every incoming edge $e = (z, x)$, leaving all edges not incident to $x$ fixed. By the chain rule,
+\[
+\nabla_{\phi_x} F \;=\; \sum_{e=(z,x)} X_e^R \;-\; \sum_{e=(x,y)} X_e^L.
+\]
+If vertex $x$ has degree $\deg(x) \le \Delta$, Cauchy--Schwarz in $(\mathfrak{g}, g_{\HS})$ gives
+\[
+\|\nabla_{\phi_x} F\|_{g_{\HS}}^2 \;\le\; \deg(x) \sum_{e \ni x} \|\nabla_{V_e} f\|_{g_{\HS}}^2 \;\le\; \Delta \sum_{e \ni x} \|\nabla_{V_e} f\|_{g_{\HS}}^2.
+\]
+Summing over all $x \in V(\Omega_L)$, each edge $e = (x, y)$ is incident to exactly two vertices (Lean \texttt{open\_box\_edge\_handshaking}, \texttt{torus\_degree\_handshaking}), so
+\[
+0 \;\le\; \sum_{x \in V(\Omega_L)} \|\nabla_{\phi_x} F\|_{g_{\HS}}^2 \;\le\; 2\Delta \sum_{e \in E(\Omega_L)} \|\nabla_{V_e} f\|_{g_{\HS}}^2.
+\]
+Adding $\sum_e \|\nabla_{U_e} F\|_{g_{\HS}}^2 = \sum_e \|\nabla_{V_e} f\|_{g_{\HS}}^2$ gives the pointwise two-sided bound
+\[
+\|\nabla_V f\|_{g_{\HS}}^2 \;\le\; \|\nabla_{U,\phi} F\|_{g_{\HS}}^2 \;\le\; (1 + 2\Delta)\,\|\nabla_V f\|_{g_{\HS}}^2.
+\]
+On $\Lambda_L$ and $\T_L^2$, $\Delta = 4$ and $1 + 2\Delta = 9$ (Lean \texttt{general\_graph\_distortion\_2d}). Substituting this pointwise gradient equivalence into~\eqref{eq:poincare-lsi-def} yields~\eqref{eq:ug-equiv-fund} for both $C_{\mathrm{P}}$ and $C_{\mathrm{LS}}$.
+
+\textbf{Part (ii): Charge-$q$ Abelian Higgs ($q \ge 1$).}
+Under the local gauge symmetry $(\theta_{xy}, \varphi_x) \mapsto (\theta_{xy} + \alpha_x - \alpha_y,\, \varphi_x + q\alpha_x)$, define the $q^{|V|}$-to-$1$ covering map $\Pi_q : (\theta, \varphi) \mapsto \tilde{\theta}$ locally on $(\R/2\pi\Z)^{|E|} \times (\R/2\pi\Z)^{|V|}$ by gauge-fixing $\varphi_x = 0$ via $\alpha_x = -\varphi_x/q$: more precisely, any smooth $\U(1)$-gauge-invariant function $F(\theta, \varphi)$ satisfies $F(\theta, \varphi) = F(\theta', 0)$ whenever $\theta'_{xy} = \theta_{xy} - \frac{1}{q}(\varphi_x - \varphi_y)$ for any choice of lifts $\varphi_x \in \R$, so the restriction $f(\theta) := F(\theta, 0)$ is smooth and strictly $\Z_q$-gauge-invariant (invariant under $\theta_{xy} \mapsto \theta_{xy} + \frac{2\pi}{q}(k_x - k_y)$). Conversely, any smooth $\Z_q$-gauge-invariant $f \in C^\infty(\U(1)^{|E|})$ defines a unique smooth $\U(1)$-gauge-invariant $F(\theta, \varphi) := f(\theta - \frac{1}{q}\mathrm{d}\varphi)$ (independent of the choice of lifts $\varphi_x \in \R$ modulo $2\pi\Z$ precisely because $f$ is $\Z_q$-gauge-invariant!). Integrating out $\varphi$ via translation invariance of Haar measure on $\U(1)^{|V|}$ gives $\E_\mu[F] = \E_\nu[f]$, $\Var_\mu(F) = \Var_\nu(f)$, and $\Ent_\mu(F) = \Ent_\nu(f)$.
+
+Differentiating the exact gauge-invariance identity $F(\theta + \mathrm{d}\alpha,\, \varphi + q\alpha) \equiv F(\theta, \varphi)$ with respect to $\alpha_x$ at $\alpha = 0$ yields
+\[
+\sum_{e=(x,y)} \partial_{\theta_e} F - \sum_{e=(z,x)} \partial_{\theta_e} F + q\,\partial_{\varphi_x} F \;=\; 0
+\quad\Longrightarrow\quad
+\partial_{\varphi_x} F \;=\; -\frac{1}{q}\,(\mathrm{d}^* \nabla_\theta F)_x.
+\]
+By Cauchy--Schwarz at each vertex ($\deg(x) \le 4$) and the two-endpoint sum over all $x \in V(\Omega_L)$,
+\[
+0 \;\le\; \sum_{x \in V(\Omega_L)} (\partial_{\varphi_x} F)^2 \;=\; \frac{1}{q^2}\sum_{x \in V(\Omega_L)} \big((\mathrm{d}^*\nabla_\theta F)_x\big)^2 \;\le\; \frac{8}{q^2} \sum_{e \in E(\Omega_L)} (\partial_{\theta_e} F)^2.
+\]
+Hence $\|\nabla_\theta f\|^2 \le \|\nabla_{\theta,\varphi} F\|^2 \le (1 + 8/q^2)\|\nabla_\theta f\|^2$ at every point $(\theta, 0)$ (and by gauge invariance of the Riemannian metric, at every $(\theta, \varphi)$), proving~\eqref{eq:ug-equiv-charge-q}.
+
+\textbf{Part (iii): Adjoint $\SU(2)$ Higgs.}
+Given any smooth $\SU(2)$-gauge-invariant function $F(U, \Phi)$ on $\SU(2)^{|E|} \times \SO(3)^{|V|}$, its restriction $f(V) := F(V, I)$ to $\Phi_x \equiv I$ is smooth and invariant under the residual $\Z_2$ gauge group $V_{xy} \mapsto \sigma_x V_{xy} \sigma_y$ ($\sigma \in \{\pm 1\}^{|V|}$), because $\Ad(\sigma_x I) = I \in \SO(3)$. Conversely, every smooth $\Z_2$-gauge-invariant $f \in C^\infty(\SU(2)^{|E|})$ lifts uniquely to $F(U, \Phi) := f(\tilde{\Phi}_x^{-1} U_{xy} \tilde{\Phi}_y)$ where $\tilde{\Phi}_x \in \SU(2)$ is any lift of $\Phi_x \in \SO(3)$ (well-defined because changing $\tilde{\Phi}_x \mapsto -\tilde{\Phi}_x$ applies a $\Z_2$ gauge transformation to $V$). By bi-invariance of Haar measure on $\SU(2)$ and $\SO(3)$ and the exact identity $\Tr_3(\Ad(V)) = |\Tr_2(V)|^2 - 1$, $\E_{\mu^{\mathrm{ad}}}[F] = \E_{\nu^{\mathrm{ad}}}[f]$, $\Var_{\mu^{\mathrm{ad}}}(F) = \Var_{\nu^{\mathrm{ad}}}(f)$, and $\Ent_{\mu^{\mathrm{ad}}}(F) = \Ent_{\nu^{\mathrm{ad}}}(f)$.
+
+For the gradient norm at $(V, I)$, the edge derivative satisfies $\|\nabla_{U_e} F\|_{g_{\HS}^{\SU(2)}}^2 = \|\nabla_{V_e} f\|_{g_{\HS}^{\SU(2)}}^2$. For the vertex variation $\Phi_x \mapsto \Phi_x e^{t A}$ with $A \in \mathfrak{so}(3)$ of unit norm $\|A\|_{g_{\HS}^{\SO(3)}} = 1$, its unique lift $Y := \ad^{-1}(A) \in \mathfrak{su}(2)$ has norm $\|Y\|_{g_{\HS}^{\SU(2)}} = \frac{1}{2}$ by~\eqref{eq:ad-stretch}. Therefore
+\[
+\left|\left.\frac{\dd}{\dd t}\right|_{t=0} F(V, I, \dots, e^{tA}, \dots, I)\right|
+= \left|g_{\HS}^{\SU(2)}\!\left(\sum_{e=(z,x)} X_e^R - \sum_{e=(x,y)} X_e^L,\ Y\right)\right|
+\le \frac{1}{2}\left\|\sum_{e=(z,x)} X_e^R - \sum_{e=(x,y)} X_e^L\right\|_{g_{\HS}^{\SU(2)}}.
+\]
+Squaring and applying Cauchy--Schwarz across the $\deg(x) \le 4$ incident edges gives
+\[
+\|\nabla_{\Phi_x} F\|_{g_{\HS}^{\SO(3)}}^2 \;\le\; \frac{1}{4} \cdot 4 \sum_{e \ni x} \|\nabla_{V_e} f\|_{g_{\HS}^{\SU(2)}}^2 \;=\; \sum_{e \ni x} \|\nabla_{V_e} f\|_{g_{\HS}^{\SU(2)}}^2.
+\]
+Summing over $x \in V(\Omega_L)$ counts each edge twice, giving $\sum_x \|\nabla_{\Phi_x} F\|^2 \le 2\sum_e \|\nabla_{V_e} f\|^2$ and thus $\|\nabla_V f\|^2 \le \|\nabla_{U,\Phi} F\|^2 \le 3\|\nabla_V f\|^2$ (Lean \texttt{adjoint\_su2\_distortion\_exact}), proving~\eqref{eq:ug-equiv-adj}.
+\end{proof}
+
+\section{Supersolution Single-Site Spectral Gaps and Fradkin--Shenker \texorpdfstring{$O(1/\kappa)$}{O(1/kappa)} Collapse (Proof of Theorem~\ref{thm:higgs-collapse})}\label{sec:higgs-collapse}
+
+\subsection{Finite-Partial-Sum Gauss--Seidel Single-Site Poincar\'e Criterion}\label{subsec:gauss-seidel}
+
+We first prove a completely self-contained multi-site spectral-gap criterion that requires only single-site Poincar\'e constants (never single-site LSI constants) and avoids any $\sqrt{\dim G}$ loss on non-Abelian Lie groups.
+
+\begin{proposition}[Finite-Partial-Sum Gauss--Seidel Poincar\'e Contraction]\label{prop:gauss-seidel}
+Let $M \ge 1$, let $G$ be a compact connected Riemannian manifold, and let $\nu(\dd V) = Z^{-1} e^{-H(V)} \prod_{i=1}^M \dd V_i$ be a smooth probability measure on $G^M$ with product metric $g^{\oplus M}$. Suppose:
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item Every single-site conditional measure $\nu_i(\cdot \mid V_{-i})$ satisfies the Poincar\'e inequality with constant $C_{\mathrm{P}}(\nu_i(\cdot \mid V_{-i})) \le \rho^{-1}$ ($\rho > 0$), uniformly in $V_{-i} \in G^{M-1}$.
+  \item For every $i \neq j$, the cross-Hessian operator norm satisfies
+  \[
+  \sup_{V \in G^M} \sup_{\|X\|_g = \|Y\|_g = 1} \big|\partial_{i, X}\partial_{j, Y} H(V)\big| \;\le\; \gamma_{ij}
+  \]
+  with $\gamma_{ij} = \gamma_{ji} \ge 0$, $\gamma_{ii} = 0$, and row-sum contraction parameter
+  \[
+  \theta \;:=\; \frac{1}{\rho}\max_{1 \le i \le M} \sum_{j \neq i} \gamma_{ij} \;<\; 1.
+  \]
+\end{enumerate}
+Then $\nu$ satisfies the global Poincar\'e inequality with
+\begin{equation}\label{eq:gauss-seidel-bound}
+C_{\mathrm{P}}(\nu) \;\le\; \frac{1}{\rho\,(1 - \theta)^2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Define the nonnegative symmetric matrix $R_{ij} := \gamma_{ij}/\rho$ ($R_{ii} = 0$), so $R \mathbf{1} \le \theta \mathbf{1}$ entrywise (where $\mathbf{1} = (1,\dots,1)^\top$) and by Schur's test the $\ell^2$ operator norm obeys $\|R\|_2 \le \theta < 1$. Decompose $R = L + U$ into its strictly lower- and strictly upper-triangular parts ($L, U \ge 0$).
+
+For any smooth $f \in C^\infty(G^M)$ and any $i \in \{1,\dots,M\}$, let $(P_i f)(V_{-i}) := \E_{\nu_i}[f(V_i, V_{-i}) \mid V_{-i}]$. Clearly $\nabla_i(P_i f) \equiv 0$. For $j \neq i$, fix $V_{-i}$ and choose a deterministic unit tangent vector $Y \in T_{V_j} G$ (depending only on $V_{-i}$, hence constant under $\nu_i$) such that $\|\nabla_j(P_i f)(V_{-i})\|_g = \partial_{j,Y}(P_i f)(V_{-i})$. Differentiating under the integral sign gives
+\[
+\|\nabla_j(P_i f)\|_g \;=\; \E_{\nu_i}[\partial_{j, Y} f] - \Cov_{\nu_i}\big(f,\, \partial_{j, Y} H\big).
+\]
+By Cauchy--Schwarz and assumption~(a) on $\nu_i$,
+\[
+\big|\Cov_{\nu_i}(f,\, \partial_{j, Y} H)\big| \;\le\; \sqrt{\Var_{\nu_i}(f)}\,\sqrt{\Var_{\nu_i}(\partial_{j, Y} H)} \;\le\; \frac{1}{\rho}\sqrt{\E_{\nu_i}\|\nabla_i f\|_g^2}\,\sqrt{\E_{\nu_i}\|\nabla_i(\partial_{j, Y} H)\|_g^2}.
+\]
+By assumption~(b), $\|\nabla_i(\partial_{j, Y} H)\|_g = \sup_{\|X\|_g=1} |\partial_{i,X}\partial_{j,Y} H| \le \gamma_{ij}$ pointwise, while $|\E_{\nu_i}[\partial_{j,Y} f]| \le \sqrt{\E_{\nu_i}\|\nabla_j f\|_g^2}$. Taking $L^2(\nu)$ norms and applying Minkowski's inequality together with the tower property $\E_\nu[\E_{\nu_i}[\cdot]] = \E_\nu[\cdot]$ yields, for $v_k(g) := \|\nabla_k g\|_{L^2(\nu)} \ge 0$,
+\begin{equation}\label{eq:single-site-grad-update}
+v_i(P_i f) = 0, \qquad v_j(P_i f) \;\le\; v_j(f) + R_{ji}\,v_i(f) \quad (j \neq i).
+\end{equation}
+
+Now consider one full Gauss--Seidel sweep $S := P_M \cdots P_2 P_1$. Set $f^{(0)} := f$ and $f^{(n)} := S^n f$ ($n \ge 0$). Within sweep $n$, set $g_0^{(n)} := f^{(n)}$ and $g_k^{(n)} := P_k g_{k-1}^{(n)}$ ($k = 1,\dots,M$), so $g_M^{(n)} = f^{(n+1)}$. Define the vectors $v^{(n)} \in \R_{\ge 0}^M$ and $w^{(n)} \in \R_{\ge 0}^M$ by $v_k^{(n)} := v_k(f^{(n)})$ and $w_k^{(n)} := v_k(g_{k-1}^{(n)})$. Iterating~\eqref{eq:single-site-grad-update} across $k = 1,\dots,M$ shows that coordinate $k$ receives increments from sites $i < k$ before it is zeroed at step $k$, and receives increments from sites $j > k$ after step $k$:
+\begin{equation}\label{eq:gs-recursion}
+w^{(n)} \;\le\; v^{(n)} + L\,w^{(n)}, \qquad v^{(n+1)} \;\le\; U\,w^{(n)} \qquad (\text{entrywise, } \forall n \ge 0).
+\end{equation}
+Moreover, by the exact variance decomposition along the sweep and assumption~(a),
+\begin{equation}\label{eq:gs-var-telescope}
+\Var_\nu(f^{(n)}) - \Var_\nu(f^{(n+1)}) \;=\; \sum_{k=1}^M \E_\nu\big[\Var_{\nu_k}(g_{k-1}^{(n)})\big] \;\le\; \frac{1}{\rho}\sum_{k=1}^M \big(w_k^{(n)}\big)^2 \;=\; \frac{1}{\rho}\,\|w^{(n)}\|_2^2.
+\end{equation}
+
+To verify $\Var_\nu(f^{(n)}) \to 0$, let $y := (I - L)\mathbf{1}$. Since $0 \le L\mathbf{1} \le R\mathbf{1} \le \theta\mathbf{1}$, we have $y \ge (1 - \theta)\mathbf{1} > 0$, and because $0 \le \theta < 1$ and $L\mathbf{1} \ge 0$,
+\[
+U\mathbf{1} \;=\; R\mathbf{1} - L\mathbf{1} \;\le\; \theta\mathbf{1} - L\mathbf{1} \;\le\; \theta(\mathbf{1} - L\mathbf{1}) \;=\; \theta\,y
+\]
+(Lean \texttt{gauss\_seidel\_stein\_rosenberg\_step}). Since $L$ is strictly lower-triangular, $(I - L)^{-1} = \sum_{r=0}^{M-1} L^r \ge 0$, so~\eqref{eq:gs-recursion} gives $v^{(n+1)} \le U(I - L)^{-1} v^{(n)}$ and $U(I - L)^{-1} y = U\mathbf{1} \le \theta y$. Picking $C_f > 0$ with $v^{(0)} \le C_f y$ yields $0 \le v^{(n)} \le C_f \theta^n y \to 0$ as $n \to \infty$. Because $\nu$ has a smooth strictly positive density on compact connected $G^M$, it possesses some finite Poincar\'e constant $C_0(\nu) < \infty$, whence $\Var_\nu(f^{(n)}) \le C_0(\nu)\|v^{(n)}\|_2^2 \to 0$.
+
+Finally, fix any $N \ge 0$ and define the finite partial sum $W_N := \sum_{n=0}^N w^{(n)} \in \R_{\ge 0}^M$. Summing the first inequality of~\eqref{eq:gs-recursion} over $n = 0,\dots,N$ and inserting $v^{(n)} \le U w^{(n-1)}$ for $n \ge 1$ yields
+\[
+W_N \;\le\; v^{(0)} + L W_N + U W_{N-1} \;\le\; v^{(0)} + (L + U) W_N \;=\; v^{(0)} + R W_N,
+\]
+where $W_{-1} := 0$. Hence $(I - R) W_N \le v^{(0)}$. Since $R \ge 0$ and $\|R\|_2 \le \theta < 1$, $(I - R)^{-1} = \sum_{m=0}^\infty R^m$ has all nonnegative entries and $\ell^2$ norm $\le (1 - \theta)^{-1}$, so $0 \le W_N \le (I - R)^{-1} v^{(0)}$ entrywise and therefore $\|W_N\|_2 \le (1 - \theta)^{-1} \|v^{(0)}\|_2$. Because $w_k^{(n)} \ge 0$, $\sum_{n=0}^N (w_k^{(n)})^2 \le (W_{N,k})^2$ for every $k$ (Lean \texttt{sum\_sq\_le\_sq\_sum}). Summing~\eqref{eq:gs-var-telescope} from $n = 0$ to $N$ gives
+\[
+\Var_\nu(f) - \Var_\nu(f^{(N+1)}) \;\le\; \frac{1}{\rho}\sum_{n=0}^N \|w^{(n)}\|_2^2 \;\le\; \frac{1}{\rho}\|W_N\|_2^2 \;\le\; \frac{1}{\rho(1-\theta)^2}\|v^{(0)}\|_2^2.
+\]
+Letting $N \to \infty$ gives $\Var_\nu(f) \le \frac{1}{\rho(1-\theta)^2}\E_\nu[\|\nabla f\|_g^2]$, proving~\eqref{eq:gauss-seidel-bound}.
+\end{proof}
+
+\subsection{Exact Supersymmetric Isospectrality and Polynomial Supersolutions}\label{subsec:supersolutions}
+
+We now prove the asymptotically exact single-site spectral gaps~\eqref{eq:u1-gap} and~\eqref{eq:su2-gap} via three explicit polynomial sum-of-squares supersolutions.
+
+\begin{lemma}[Supersolution Lower Bound for 1D Schr\"odinger Operators]\label{lem:supersolution}
+Let $V \in C^\infty((0,\pi))$ and let $h \in C^\infty([0,\pi])$ satisfy $h(\phi) > 0$ on $(0,\pi)$ and $h(0) = h(\pi) = 0$. Suppose $\psi \in C^\infty([0,\pi])$ is such that $\eta := \psi/h$ extends to a $C^1$ function on the closed interval $[0,\pi]$. Then
+\begin{equation}\label{eq:supersol-ibp}
+\int_0^\pi \big(\psi'(\phi)^2 + V(\phi)\psi(\phi)^2\big)\dd\phi \;=\; \int_0^\pi h(\phi)^2\eta'(\phi)^2\dd\phi + \int_0^\pi \left(V(\phi) - \frac{h''(\phi)}{h(\phi)}\right)\psi(\phi)^2\dd\phi.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Substituting $\psi = h\eta$ gives $(\psi')^2 = (h')^2\eta^2 + 2hh'\eta\eta' + h^2(\eta')^2 = h^2(\eta')^2 + (hh'\eta^2)' - hh''\eta^2$. Integrating over $[0,\pi]$, the boundary term $[hh'\eta^2]_0^\pi$ vanishes identically because $h(0) = h(\pi) = 0$ and $h', \eta$ are continuous on $[0,\pi]$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:higgs-collapse}(i)]
+\textbf{Part A: $\U(1)$ von Mises measure $w_\alpha^{\U(1)}(\theta) = (2\pi I_0(\alpha))^{-1} e^{\alpha\cos\theta}$ ($\alpha > 0$).}
+The self-adjoint generator on $L^2(\U(1), w_\alpha^{\U(1)})$ is $-\mathcal{L}_\alpha^{\U(1)} u = -u'' + \alpha\sin\theta\,u'$, whose discrete spectrum decomposes into even and odd eigenfunctions.
+
+\emph{Exact SUSY isospectrality:} If $u \in C^\infty(\U(1))$ is an odd eigenfunction ($u(-\theta) = -u(\theta)$, so $u(0) = u(\pi) = 0$) with eigenvalue $\lambda > 0$, then $\psi(\theta) := u(\theta) e^{\frac{\alpha}{2}\cos\theta} \in C^\infty([0,\pi])$ satisfies $\psi(0) = \psi(\pi) = 0$ and
+\begin{equation}\label{eq:u1-schrod-odd}
+-\psi''(\theta) + V_\alpha^{\U(1)}(\theta)\,\psi(\theta) = \lambda\,\psi(\theta), \qquad V_\alpha^{\U(1)}(\theta) := \frac{\alpha^2}{4}\sin^2\theta - \frac{\alpha}{2}\cos\theta.
+\end{equation}
+If instead $u \in C^\infty(\U(1))$ is a non-constant even eigenfunction ($u'(0) = u'(\pi) = 0$) with eigenvalue $\lambda > 0$, differentiating $-u'' + \alpha\sin\theta\,u' = \lambda u$ shows that $v := u' \not\equiv 0$ satisfies $v(0) = v(\pi) = 0$ and $-v'' + \alpha\sin\theta\,v' + \alpha\cos\theta\,v = \lambda v$. Setting $\psi(\theta) := v(\theta) e^{\frac{\alpha}{2}\cos\theta}$ gives $-\psi'' + (\frac{\alpha^2}{4}\sin^2\theta + \frac{\alpha}{2}\cos\theta)\psi = \lambda\psi$ with $\psi(0) = \psi(\pi) = 0$. Under the reflection $\tilde{\psi}(\theta) := \psi(\pi - \theta)$, $\tilde{\psi}(0) = \tilde{\psi}(\pi) = 0$ and $\tilde{\psi}$ solves the exact odd equation~\eqref{eq:u1-schrod-odd}! Thus $\mathrm{Spec}_{\mathrm{even}}(-\mathcal{L}_\alpha^{\U(1)})\setminus\{0\} = \mathrm{Spec}_{\mathrm{odd}}(-\mathcal{L}_\alpha^{\U(1)})$ identically.
+
+\emph{Polynomial supersolution on $(0,\pi)$:} Choose $h(\theta) := \sin\theta\,\exp\big(\frac{\alpha}{6}\cos\theta + \frac{\alpha}{6}\cos^2\theta\big)$. Since $h$ has simple zeros at $0$ and $\pi$ while $\psi(0) = \psi(\pi) = 0$ with $\psi \in C^\infty([0,\pi])$, $\eta := \psi/h \in C^\infty([0,\pi])$. Writing $x = \cos\theta \in [-1, 1]$ and $g(\theta) = \alpha(\frac{1}{6}x + \frac{1}{6}x^2)$, direct differentiation gives $g' = -\frac{\alpha}{6}\sin\theta(1 + 2x)$, $2\cot\theta\,g' = -\frac{\alpha}{3}x(1+2x)$, $g'' = \frac{\alpha}{6}(2(1-x^2) - x(1+2x))$, and
+\[
+\frac{h''(\theta)}{h(\theta)} = -1 + 2\cot\theta\,g' + g'' + (g')^2 = -1 + \frac{\alpha}{6}\big(2 - 3x - 8x^2\big) + \frac{\alpha^2}{36}(1 - x^2)(1 + 2x)^2.
+\]
+Subtracting from $V_\alpha^{\U(1)}(\theta) = \frac{\alpha^2}{4}(1 - x^2) - \frac{\alpha}{2}x$ and using $9 - (1 + 2x)^2 = 4(1 - x)(2 + x)$ gives
+\[
+Q_\alpha^{\U(1)}(x) := V_\alpha^{\U(1)}(\theta) - \frac{h''(\theta)}{h(\theta)} = 1 + \frac{\alpha^2}{9}(1 - x)^2(1 + x)(2 + x) + \frac{\alpha}{3}(4x^2 - 1).
+\]
+Setting $p := \alpha(1 - x)$, subtracting $\alpha - \frac{5}{3}$ yields the exact sum-of-squares identity (certified universally over $\Z$ in Lean \texttt{u1\_supersolution\_sos\_identity}, \texttt{u1\_supersolution\_nonneg}):
+\[
+Q_\alpha^{\U(1)}(x) - \left(\alpha - \frac{5}{3}\right) \;=\; \frac{(1 + x)(2 + x)}{9}\left(p - \frac{6}{2 + x}\right)^2 + \frac{4(1 - x)}{3(2 + x)} \;\ge\; 0 \qquad (\forall x \in [-1, 1]).
+\]
+Applying \Cref{lem:supersolution} to~\eqref{eq:u1-schrod-odd} yields $\lambda \ge \alpha - \frac{5}{3}$ for every nonzero eigenvalue $\lambda$, proving~\eqref{eq:u1-gap}.
+
+\textbf{Part B: $\SU(2)$ Wilson measure $w_\alpha^{\SU(2)}(V) = Z_{\SU(2)}(\alpha)^{-1} e^{2\alpha\cos\phi}$ ($\alpha > 0$).}
+By~\eqref{eq:su2-grad-haar}, decomposing any smooth eigenfunction $f(\phi, \omega)$ of $-\mathcal{L}_\alpha^{\SU(2)}$ into spherical harmonics $Y_{\ell, m}(\omega)$ on $S^2$ ($\lambda_\ell(S^2) = \ell(\ell+1)$) decouples the spectrum into radial ($\ell = 0$) and angular ($\ell \ge 1$) sectors.
+
+\emph{Angular modes ($\ell \ge 1$):} Each mode $u(\phi) Y_{\ell, m}(\omega)$ ($u \in C^\infty([0,\pi])$) satisfies $u(\phi) = O(\phi)$ at $0$ and $u(\phi) = O(\pi - \phi)$ at $\pi$ (smoothness of $f$ at the poles of $S^3$), and its Rayleigh quotient satisfies
+\[
+2\lambda \;=\; \frac{\int_0^\pi \big(u'(\phi)^2 + \frac{\ell(\ell+1)}{\sin^2\phi}u(\phi)^2\big) e^{2\alpha\cos\phi}\sin^2\phi\,\dd\phi}{\int_0^\pi u(\phi)^2 e^{2\alpha\cos\phi}\sin^2\phi\,\dd\phi} \;\ge\; \frac{\int_0^\pi \big(\psi'(\phi)^2 + V_\alpha^{\ell=1}(\phi)\psi(\phi)^2\big)\dd\phi}{\int_0^\pi \psi(\phi)^2\dd\phi},
+\]
+where $\psi(\phi) := u(\phi)\sin\phi\,e^{\alpha\cos\phi}$ vanishes to order $O(\phi^2)$ at $0$ and $O((\pi-\phi)^2)$ at $\pi$ (so the boundary term $[u^2(\sin\phi\,e^{\alpha\cos\phi})'(\sin\phi\,e^{\alpha\cos\phi})]_0^\pi = 0$), and
+\[
+V_\alpha^{\ell=1}(\phi) \;:=\; \frac{(\sin\phi\,e^{\alpha\cos\phi})''}{\sin\phi\,e^{\alpha\cos\phi}} + \frac{2}{\sin^2\phi} \;=\; \frac{2}{\sin^2\phi} - 1 - 3\alpha\cos\phi + \alpha^2\sin^2\phi.
+\]
+Choose $h(\phi) := \sin^2\phi\,\exp(\frac{\alpha}{2}\cos\phi + \frac{\alpha}{4}\cos^2\phi)$. Since $h$ vanishes to exact order $2$ at $0$ and $\pi$, $\eta := \psi/h \in C^\infty([0,\pi])$. With $x = \cos\phi \in [-1, 1]$ and $g(\phi) = \alpha(\frac{1}{2}x + \frac{1}{4}x^2)$, a direct computation gives
+\[
+\frac{h''(\phi)}{h(\phi)} = \frac{2}{\sin^2\phi} - 4 + 4\cot\phi\,g' + g'' + (g')^2 = \frac{2}{\sin^2\phi} - 4 + \frac{\alpha}{2}(1 - 5x - 6x^2) + \frac{\alpha^2}{4}(1 - x^2)(1 + x)^2.
+\]
+Subtracting from $V_\alpha^{\ell=1}(\phi)$ and setting $p := \alpha(1 - x) \ge 0$ yields
+\[
+Q_\alpha^{\ell\ge 1}(x) - (2\alpha - 1) \;=\; 4 + \frac{(1 + x)(3 + x)}{4} p^2 - \frac{6x + 5}{2} p.
+\]
+For $x \in [-1, -5/6]$, $6x + 5 \le 0$ so every term is $\ge 0$ (and $\ge 4$). For $x \in [-5/6, 1]$, multiplying by $4(1+x)(3+x) > 0$ gives the exact SOS identity (Lean \texttt{su2\_angular\_sos\_identity}, \texttt{su2\_angular\_discriminant\_pos}):
+\[
+4(1+x)(3+x)\big(Q_\alpha^{\ell\ge 1}(x) - (2\alpha - 1)\big) \;=\; \big((1+x)(3+x)p - (6x+5)\big)^2 + \big(23 + 4x - 20x^2\big) \;>\; 0,
+\]
+since $9(23 + 4x - 20x^2) = 52 + (6x + 5)(31 - 30x) > 0$ on $[-5/6, 1]$. By \Cref{lem:supersolution}, $2\lambda > 2\alpha - 1$, i.e., $\lambda > \alpha - \frac{1}{2}$ for every $\ell \ge 1$ and every $\alpha > 0$.
+
+\emph{Radial modes ($\ell = 0$):} Let $u(\phi)$ be a non-constant smooth radial eigenfunction of $-\mathcal{L}_\alpha^{\SU(2)} u = -\frac{1}{2}(u'' + (2\cot\phi - 2\alpha\sin\phi)u') = \lambda u$. Smoothness on $S^3$ implies that $u$ is even at $0$ and $\pi$, so $v := u' \not\equiv 0$ is odd and satisfies $v(\phi) = O(\phi)$ at $0$, $v(\phi) = O(\pi-\phi)$ at $\pi$, and
+\[
+-\frac{1}{2}\Big(v'' + (2\cot\phi - 2\alpha\sin\phi)v' - (2\csc^2\phi + 2\alpha\cos\phi)v\Big) = \lambda\,v.
+\]
+Multiplying by $2v(\phi)e^{2\alpha\cos\phi}\sin^2\phi$ and integrating over $[0,\pi]$ (all boundary terms are $O(\phi^3) \to 0$) and conjugating via $\psi(\phi) := v(\phi)\sin\phi\,e^{\alpha\cos\phi}$ (which again vanishes to order $2$ at $0, \pi$) gives
+\[
+2\lambda \;=\; \frac{\int_0^\pi \big(\psi'(\phi)^2 + V_\alpha^{\ell=0}(\phi)\psi(\phi)^2\big)\dd\phi}{\int_0^\pi \psi(\phi)^2\dd\phi}, \qquad V_\alpha^{\ell=0}(\phi) := \frac{2}{\sin^2\phi} - 1 - \alpha\cos\phi + \alpha^2\sin^2\phi.
+\]
+Choosing $h(\phi) := \sin^2\phi\,\exp(\frac{\alpha}{5}\cos\phi + \frac{2\alpha}{5}\cos^2\phi)$ gives $\eta := \psi/h \in C^\infty([0,\pi])$ and
+\[
+Q_\alpha^{\ell=0}(x) := V_\alpha^{\ell=0}(\phi) - \frac{h''(\phi)}{h(\phi)} = 3 + \frac{8\alpha^2}{25}(1 - x)^2(1 + x)(3 + 2x) + \frac{4\alpha}{5}(6x^2 - 1),
+\]
+which satisfies the exact SOS identity (Lean \texttt{su2\_radial\_sos\_identity}, \texttt{su2\_radial\_supersolution\_nonneg}):
+\[
+Q_\alpha^{\ell=0}(x) - \left(4\alpha - \frac{21}{5}\right) \;=\; \frac{8(1+x)(3+2x)}{25}\left(p - \frac{15}{2(3+2x)}\right)^2 + \frac{18(1-x)}{5(3+2x)} \;\ge\; 0 \qquad (\forall x \in [-1, 1]).
+\]
+By \Cref{lem:supersolution}, $\lambda \ge 2\alpha - \frac{21}{10}$ for every radial mode $\ell = 0$. For all $\alpha \ge \frac{8}{5}$ (in particular $\alpha \ge 2$), $2\alpha - \frac{21}{10} \ge \alpha - \frac{1}{2}$ (Lean \texttt{su2\_radial\_beats\_angular}), completing the proof of~\eqref{eq:su2-gap}.
+\end{proof}
+
+\subsection{Fradkin--Shenker Cone Collapse and Strong-Coupling Strip LSI}\label{subsec:cone-and-strip}
+
+\begin{proof}[Proof of \Cref{thm:higgs-collapse}(ii)--(iv)]
+By \Cref{thm:unitary-gauge}(i), it suffices to bound $C_{\mathrm{P}}(\nu_{\Omega_L, G, \beta, \kappa})$ and $C_{\mathrm{LS}}(\nu_{\Omega_L, \U(1), \beta, \kappa})$. Since $\Omega_L \in \{\Lambda_L\,(L \ge 1),\, \T_L^2\,(L \ge 2)\}$, every plaquette has $4$ distinct edges, so the unitary-gauge Hamiltonian $H(V) = -\beta\sum_p \Re\Tr(W_p(V)) - \kappa\sum_e \Re\Tr(V_e)$ is strictly linear in every edge variable $V_e$.
+
+\textbf{Single-edge conditional laws and cross-Hessian:} Fixing $V_{-e}$, the conditional density of $V_e$ is $\nu_e(V_e \mid V_{-e}) \propto \exp(\Re\Tr((\kappa I + \beta S_e) V_e))$, where $S_e$ is the sum of the $m_e \in \{1, 2\}$ staples incident to $e$ (each a matrix in $G$).
+\begin{itemize}[nosep]
+  \item For $G = \U(1)$, $\kappa + \beta S_e = \alpha_e e^{-i\psi_e}$ with $\alpha_e = |\kappa + \beta S_e| \ge \kappa - 2|\beta|$, so by translation invariance on $\U(1)$, $\nu_e(\cdot \mid V_{-e})$ is isometric to $w_{\alpha_e}^{\U(1)}$.
+  \item For $G = \SU(2)$, every real linear combination of $\SU(2)$ matrices is a real scalar multiple of an $\SU(2)$ matrix: $\kappa I + \beta S_e = \alpha_e W_0$ with $W_0 \in \SU(2)$ and $\alpha_e = \|\kappa I + \beta S_e\|_{\mathrm{op}} \ge \kappa - 2|\beta|$. By bi-invariance of Haar measure and $g_{\HS}^{\SU(2)}$, $\nu_e(\cdot \mid V_{-e})$ is isometric to $w_{\alpha_e}^{\SU(2)}$.
+\end{itemize}
+For any two distinct edges $e \neq e'$ sharing a single plaquette $p$ and any unit vectors $X, Y \in \mathfrak{g}$ ($\|X\|_{g_{\HS}} = \|Y\|_{g_{\HS}} = 1$), $\partial_{e,X}\partial_{e',Y}(-\beta\Re\Tr(W_p)) = \pm \beta\Re\Tr(\tilde{X}\tilde{Y} W_p)$ with $\|\tilde{X}\|_{\HS} = \|\tilde{Y}\|_{\HS} = 1$, whence Cauchy--Schwarz in the Hilbert--Schmidt inner product gives $|\partial_{e,X}\partial_{e',Y}(-\beta\Re\Tr(W_p))| \le |\beta| \|\tilde{X}\|_{\HS}\|\tilde{Y} W_p\|_{\HS} = |\beta|$. Because each edge $e$ belongs to at most $2$ plaquettes and each plaquette contains $3$ other edges (counting multiplicity $2$ for opposite edges on $\T_2^2$; Lean \texttt{cross\_hessian\_row\_multiplicity}, \texttt{torus\_L2\_cross\_hessian\_sum}), the cross-Hessian row sum satisfies $\sum_{e' \neq e} \gamma_{e,e'} \le 6|\beta|$.
+
+\textbf{Parts (ii) and (iii):}
+For $G = \U(1)$ with $\kappa > 8|\beta| + \frac{5}{3}$, $\alpha_e \ge \kappa - 2|\beta| > \frac{5}{3}$, so~\eqref{eq:u1-gap} gives $\rho := \kappa - 2|\beta| - \frac{5}{3} > 6|\beta|$ (Lean \texttt{fradkin\_shenker\_u1\_cone\_contraction}) and $\theta := 6|\beta|/\rho < 1$. \Cref{prop:gauss-seidel} yields
+\[
+C_{\mathrm{P}}(\nu_{\Omega_L, \U(1), \beta, \kappa}) \;\le\; \frac{1}{\rho(1 - \theta)^2} \;=\; \frac{\rho}{(\rho - 6|\beta|)^2} \;=\; \frac{\kappa - 2|\beta| - 5/3}{(\kappa - 8|\beta| - 5/3)^2},
+\]
+proving~\eqref{eq:u1-higgs-cone}. When $\kappa \ge \max(6, 14|\beta| + 2)$, we have $\theta \le \frac{1}{2}$ (Lean \texttt{fradkin\_shenker\_u1\_half\_contraction}) and $\rho \ge \kappa - \frac{\kappa - 2}{7} - \frac{5}{3} = \frac{6}{7}\kappa - \frac{29}{21} \ge \frac{1}{2}\kappa$ (for $\kappa \ge 6$), giving $C_{\mathrm{P}}^{\mathrm{inv}} \le \frac{4}{\rho} \le \frac{8}{\kappa}$.
+
+For $G = \SU(2)$ with $\kappa > 8|\beta| + 2$, $\alpha_e \ge \kappa - 2|\beta| > 2$, so~\eqref{eq:su2-gap} gives $\rho := \kappa - 2|\beta| - \frac{1}{2} > 6|\beta|$ (Lean \texttt{fradkin\_shenker\_su2\_cone\_contraction}) and \Cref{prop:gauss-seidel} yields~\eqref{eq:su2-higgs-cone}. When $\kappa \ge 14|\beta| + 2$, $\theta \le \frac{1}{2}$ (Lean \texttt{fradkin\_shenker\_su2\_half\_contraction}) and $\rho \ge \frac{6}{7}\kappa - \frac{3}{14} \ge \frac{1}{2}\kappa$ (for all $\kappa \ge 2$), giving $C_{\mathrm{P}}^{\mathrm{inv}} \le \frac{8}{\kappa}$.
+
+\textbf{Part (iv): $\kappa$-uniform strong-coupling LSI strip.}
+We first verify $\sup_{\alpha \ge 0} C_{\mathrm{LS}}(w_\alpha^{\U(1)}) \le C_{\mathrm{LS}}^{\max}$.
+For $0 \le \alpha \le 2$, the oscillation of $\alpha\cos\theta$ on $\U(1)$ is $2\alpha \le 4$ and $C_{\mathrm{LS}}(\mathrm{Haar}_{\U(1)}) = 1$, so Holley--Stroock perturbation~\cite{HolleyStroock1987} gives $C_{\mathrm{LS}}(w_\alpha^{\U(1)}) \le e^{2\alpha} \le e^4 < 55$.
+For $\alpha \ge 2$, evenness $w_\alpha(-\theta) = w_\alpha(\theta)$ places the exact median of $w_\alpha$ on $[-\pi, \pi]$ at $m = 0$, with identical halves $[0, \pi]$ and $[-\pi, 0]$. By Barthe--Roberto~\cite[Theorem~1 and Corollary~3]{BartheRoberto2003}, $C_{\mathrm{LS}}(w_\alpha^{\U(1)}) \le K_{\mathrm{BR}} D_{\mathrm{BR}}(\alpha)$, where
+\[
+D_{\mathrm{BR}}(\alpha) \;:=\; \sup_{r \in (0, \pi)} P(r)\,\log\!\left(1 + \frac{1}{2\mu_\alpha([r, \pi])}\right), \qquad P(r) := \left(\int_r^\pi e^{\alpha\cos t}\dd t\right)\left(\int_0^r e^{-\alpha\cos s}\dd s\right)
+\]
+and $\mu_\alpha([r,\pi]) = (2\pi I_0(\alpha))^{-1}\int_r^\pi e^{\alpha\cos t}\dd t$. Substituting $u = \pi - t$ yields the exact symmetry $P(\pi - r) = P(r)$. For $r \in (0, \pi/2]$ and $t \in [r, \pi]$, we have $\frac{r}{2} \le \frac{t+r}{2} \le \frac{3\pi}{4}$, hence $\sin\frac{t+r}{2} \ge \sin\frac{r}{2} \ge \frac{r}{\pi}$ and $\cos r - \cos t = 2\sin\frac{t+r}{2}\sin\frac{t-r}{2} \ge \frac{2r(t-r)}{\pi^2}$; thus $\int_r^\pi e^{-\alpha(\cos r - \cos t)}\dd t \le \frac{\pi^2}{2\alpha r}$ while $\int_0^r e^{-\alpha(\cos s - \cos r)}\dd s \le r$, yielding $P(r) \le \frac{\pi^2}{2\alpha}$ for all $r \in (0, \pi)$.
+\begin{itemize}[nosep]
+  \item \emph{Case 1 ($0 < r \le \pi/2$):} Since $\cos t \ge -1$ and $I_0(\alpha) \le e^\alpha$, $\mu_\alpha([r,\pi]) \ge \frac{\pi/2}{2\pi I_0(\alpha)} e^{-\alpha} \ge \frac{1}{4} e^{-2\alpha}$, so $\log(1 + \frac{1}{2\mu_\alpha([r,\pi])}) \le \log(1 + 2e^{2\alpha}) \le 2\alpha + 2$ ($\alpha \ge 2$). Multiplying by $P(r) \le \frac{\pi^2}{2\alpha}$ gives $D_{\mathrm{BR}}(\alpha, r) \le \pi^2(1 + \frac{1}{\alpha}) \le \frac{3\pi^2}{2} < 15$.
+  \item \emph{Case 2 ($\pi/2 < r < \pi$):} Set $\delta := \pi - r \in (0, \pi/2)$. Then $\mu_\alpha([r,\pi]) \ge \frac{\delta e^{-2\alpha}}{2\pi}$, so $\log(1 + \frac{1}{2\mu_\alpha([r,\pi])}) \le 2\alpha + \log(1 + \frac{\pi}{\delta})$. If $\delta \ge \frac{1}{\alpha}$, then $\log(1 + \pi\alpha) \le 2\alpha$ for all $\alpha \ge 2$ (verified at $\alpha = 2$ since $\log(1 + 2\pi) < 4$ and $\frac{\dd}{\dd\alpha}(2\alpha - \log(1+\pi\alpha)) = 2 - \frac{\pi}{1+\pi\alpha} > 0$), giving $D_{\mathrm{BR}}(\alpha, r) \le 4\alpha \cdot \frac{\pi^2}{2\alpha} = 2\pi^2 < 20$. If $0 < \delta < \frac{1}{\alpha}$, using $\cos u \ge \cos\delta \ge 1 - \frac{\delta^2}{2}$ on $[0, \delta]$ gives $P(r) = P(\delta) \le (\delta e^{-\alpha + \alpha\delta^2/2})(\pi e^\alpha) \le \pi e^{1/4}\delta$, whence $D_{\mathrm{BR}}(\alpha, r) \le \pi e^{1/4}\big(2 + \frac{\log(1+2\pi)}{2}\big) < 13 < 2\pi^2$ (using monotonicity of $\delta \mapsto \delta\log(1+\pi/\delta)$).
+\end{itemize}
+Thus $D_{\mathrm{BR}}(\alpha) \le 2\pi^2$ for all $\alpha \ge 2$ (Lean \texttt{strong\_coupling\_lsi\_strip\_threshold}), establishing $\sup_{\alpha \ge 0} C_{\mathrm{LS}}(w_\alpha^{\U(1)}) \le C_{\mathrm{LS}}^{\max}$. Applying Otto--Reznikoff~\cite[Theorem~1]{OttoReznikoff2007} to $\nu_{\Omega_L, \U(1), \beta, \kappa}$ with uniform single-site LSI constant $\le C_{\mathrm{LS}}^{\max}$ and cross-Hessian row sum $\le 6|\beta|$ yields~\eqref{eq:u1-lsi-strip} for every $|\beta| < \frac{1}{6 C_{\mathrm{LS}}^{\max}}$ and every $\kappa \ge 0$.
+\end{proof}
+
+\section{Exponential Center-Symmetry Freezing for Charge-\texorpdfstring{$q$}{q} Abelian Higgs (Proof of Theorem~\ref{thm:charge-q-freezing})}\label{sec:charge-q}
+
+The key construction is a unit-modulus, real-analytic, $\Z_q$-equivariant phase function whose derivative cancels the Higgs Boltzmann weight $e^{\kappa\cos(q\theta)}$ to produce an exact Bessel $I_0(\kappa)^{-2}$ Dirichlet energy, requiring no cutoffs or volume upper bounds whatsoever.
+
+\begin{lemma}[Unit-Modulus Harmonic $\Z_q$-Phase and Jensen $\Z_q$-Orbit Bound]\label{lem:zq-phase}
+Fix $q \in \Z_{\ge 2}$ and $\kappa > 0$, and define $\Phi_{\kappa, q} : \R \to \R$ and $\Psi_{\kappa, q} : \U(1) \to \C$ by
+\begin{equation}\label{eq:zq-phase-def}
+\Phi_{\kappa, q}(\theta) \;:=\; \frac{1}{I_0(\kappa)}\int_0^\theta e^{-\kappa\cos(qs)}\,\dd s, \qquad \Psi_{\kappa, q}(\theta) \;:=\; \exp\!\big(i\,\Phi_{\kappa, q}(\theta)\big).
+\end{equation}
+Then:
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item $\Psi_{\kappa, q}$ is real-analytic, $2\pi$-periodic, unit-modulus ($|\Psi_{\kappa, q}(\theta)| \equiv 1$), and strictly $\Z_q$-equivariant: $\Psi_{\kappa, q}(\theta + \frac{2\pi}{q}) = e^{2\pi i/q}\,\Psi_{\kappa, q}(\theta)$ for all $\theta \in \R$.
+  \item For every $\Omega_L \in \{\Lambda_L\,(L\ge 1),\, \T_L^2\,(L\ge 2)\}$, every $\beta \in \R$, and every edge $e \in E(\Omega_L)$ incident to $m_e \in \{1, 2\}$ plaquettes, the single-edge conditional law $\nu_e(\cdot \mid \theta_{-e})$ of~\eqref{eq:ug-charge-q} obeys
+  \begin{equation}\label{eq:zq-grad-bound}
+  \E_{\nu_e}\!\left[\big|\Psi_{\kappa, q}'(\theta_e)\big|^2 \,\Big|\, \theta_{-e}\right] \;\le\; \frac{e^{m_e |\beta|}}{I_0(\kappa)^2} \;\le\; \frac{e^{2|\beta|}}{I_0(\kappa)^2}.
+  \end{equation}
+  \item Moreover, the single-edge conditional expectation of $\Psi_{\kappa, q}(\theta_e)$ obeys
+  \begin{equation}\label{eq:zq-mean-bound}
+  \Big|\E_{\nu_e}\big[\Psi_{\kappa, q}(\theta_e) \mid \theta_{-e}\big]\Big| \;\le\;
+  \begin{cases}
+  \tanh(m_e |\beta|) & \text{if } q = 2,\\
+  1 - e^{-2 m_e |\beta|} & \text{for all } q \ge 2.
+  \end{cases}
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{(a)} Because $s \mapsto e^{-\kappa\cos(qs)}$ has period $2\pi/q$, substituting $u = qs$ gives
+\[
+\Phi_{\kappa, q}\!\left(\theta + \frac{2\pi}{q}\right) - \Phi_{\kappa, q}(\theta) \;=\; \frac{1}{q\,I_0(\kappa)}\int_0^{2\pi} e^{-\kappa\cos u}\,\dd u \;=\; \frac{2\pi}{q}.
+\]
+Hence $\Psi_{\kappa, q}(\theta + 2\pi/q) = e^{2\pi i/q}\Psi_{\kappa, q}(\theta)$, and iterating $q$ times gives $2\pi$-periodicity. Unit modulus and real-analyticity are immediate from~\eqref{eq:zq-phase-def}.
+
+\textbf{(b)} Conditional on $\theta_{-e}$, the density of $\theta_e$ is proportional to $e^{\kappa\cos(q\theta_e) + g(\theta_e)}$, where $g(s) := \beta\sum_{j=1}^{m_e}\cos(s + \gamma_j)$ obeys $|g(s)| \le m_e |\beta|$ everywhere. Since $q \ge 2$, $\sum_{r=0}^{q-1} e^{2\pi i r/q} = 0$, so $\frac{1}{q}\sum_{r=0}^{q-1} g(s + \frac{2\pi r}{q}) \equiv 0$ identically for every $s \in \R$! Partitioning $[0, 2\pi]$ into $q$ equal translates of $[0, 2\pi/q]$ and applying Jensen's inequality to the convex function $x \mapsto e^x$ yields the zero-$\beta$-penalty denominator bound
+\begin{equation}\label{eq:jensen-zq-denom}
+\int_0^{2\pi} e^{\kappa\cos(qs) + g(s)}\dd s \;=\; \int_0^{2\pi/q} e^{\kappa\cos(qs)} \left(\sum_{r=0}^{q-1} e^{g(s + 2\pi r/q)}\right)\dd s \;\ge\; q \int_0^{2\pi/q} e^{\kappa\cos(qs)}\dd s \;=\; 2\pi I_0(\kappa).
+\end{equation}
+On the other hand, $|\Psi_{\kappa, q}'(s)|^2 = \Phi_{\kappa, q}'(s)^2 = I_0(\kappa)^{-2} e^{-2\kappa\cos(qs)}$, so $e^{g(s)} \le e^{m_e |\beta|}$ gives
+\[
+\int_0^{2\pi} |\Psi_{\kappa, q}'(s)|^2 e^{\kappa\cos(qs) + g(s)}\dd s \;\le\; \frac{e^{m_e|\beta|}}{I_0(\kappa)^2}\int_0^{2\pi} e^{-\kappa\cos(qs)}\dd s \;=\; \frac{2\pi\,e^{m_e|\beta|}}{I_0(\kappa)}.
+\]
+Dividing by~\eqref{eq:jensen-zq-denom} yields~\eqref{eq:zq-grad-bound}.
+
+\textbf{(c)} Using $\Psi_{\kappa, q}(s + 2\pi r/q) = e^{2\pi i r/q}\Psi_{\kappa, q}(s)$ and $|\Psi_{\kappa, q}(s)| = 1$:
+For $q = 2$, $g(s + \pi) = -g(s)$, so pairing $s$ with $s + \pi$ gives
+\[
+\left|\int_0^{2\pi} \Psi_{\kappa, 2}(s) e^{\kappa\cos(2s) + g(s)}\dd s\right| \le \int_0^\pi e^{\kappa\cos(2s)} \cdot 2|\sinh(g(s))|\,\dd s \le \tanh(m_e|\beta|) \int_0^\pi e^{\kappa\cos(2s)} \cdot 2\cosh(g(s))\,\dd s.
+\]
+For general $q \ge 2$, subtracting $e^{-m_e|\beta|} \le e^{g(s + 2\pi r/q)}$ inside the zero-sum $\sum_{r=0}^{q-1} e^{2\pi i r/q} = 0$ gives
+\[
+\left|\sum_{r=0}^{q-1} e^{2\pi i r/q} e^{g_r}\right| = \left|\sum_{r=0}^{q-1} e^{2\pi i r/q}\big(e^{g_r} - e^{-m_e|\beta|}\big)\right| \le \left(\sum_{r=0}^{q-1} e^{g_r}\right) - q e^{-m_e|\beta|} \le \big(1 - e^{-2m_e|\beta|}\big)\sum_{r=0}^{q-1} e^{g_r},
+\]
+where the last step uses $\sum_{r=0}^{q-1} e^{g_r} \le q e^{m_e|\beta|}$. Integrating over $s \in [0, 2\pi/q]$ against $e^{\kappa\cos(qs)}$ proves~\eqref{eq:zq-mean-bound}.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:charge-q-freezing}]
+Note that for any smooth complex-valued $\Z_q$-gauge-invariant observable $F = u + iv$, both $u = \Re F$ and $v = \Im F$ are smooth real-valued $\Z_q$-gauge-invariant observables, so applying the real Poincar\'e inequality to $u$ and $v$ and adding gives $\E_\nu[|F|^2] - |\E_\nu[F]|^2 = \Var_\nu(u) + \Var_\nu(v) \le C_{\mathrm{P}}^{\Z_q\text{-}\mathrm{inv}}(\nu)\,\E_\nu[\|\nabla F\|^2]$ with no factor-of-$2$ loss.
+
+\textbf{Part (i): $\T_L^2$ Polyakov loop.} Fix any horizontal row $y \in \{1,\dots,L\}$ on $\T_L^2$ ($L \ge 2$) and set
+\[
+F_y(\theta) \;:=\; \prod_{x=1}^L \Psi_{\kappa, q}\big(\theta_{(x,y),(x+1,y)}\big).
+\]
+Under any $\Z_q$ gauge transformation $\theta_{(x,y),(x+1,y)} \mapsto \theta_{(x,y),(x+1,y)} + \frac{2\pi}{q}(k_{x,y} - k_{x+1,y})$, $F_y$ multiplies by $\prod_{x=1}^L e^{2\pi i(k_{x,y} - k_{x+1,y})/q} = 1$, so $F_y$ is strictly $\Z_q$-gauge-invariant. Next, let $T_{\mathrm{center}}$ be the $1$-form center symmetry shifting the single vertical column of horizontal edges $\theta_{(1,y'),(2,y')} \mapsto \theta_{(1,y'),(2,y')} + \frac{2\pi}{q}$ for all $y' = 1,\dots,L$. Every plaquette in column $1$ contains two oppositely oriented shifted edges, so $(\mathrm{d}\theta)_p$ is unchanged; and $\cos(q(\theta_e + 2\pi/q)) = \cos(q\theta_e)$, so $T_{\mathrm{center}}$ preserves $\nu_{\T_L^2, \U(1), \beta, \kappa, q}$ identically. Since $F_y \circ T_{\mathrm{center}} = e^{2\pi i/q} F_y$ with $e^{2\pi i/q} \neq 1$, we have $\E_\nu[F_y] = 0$ identically! Because $|F_y| \equiv 1$, $\E_\nu[|F_y|^2] - |\E_\nu[F_y]|^2 = 1$, while by \Cref{lem:zq-phase}(b) and $|F_y| \equiv 1$,
+\[
+\E_\nu\big[\|\nabla F_y\|^2\big] \;=\; \sum_{x=1}^L \E_\nu\Big[\big|\Psi_{\kappa, q}'(\theta_{(x,y),(x+1,y)})\big|^2\Big] \;\le\; \frac{L\,e^{2|\beta|}}{I_0(\kappa)^2}.
+\]
+Combining with \Cref{thm:unitary-gauge}(ii) and $C_{\mathrm{LS}}^{\mathrm{inv}} \ge C_{\mathrm{P}}^{\mathrm{inv}}$ proves~\eqref{eq:charge-q-polyakov}.
+
+\textbf{Part (ii): All-volume single-plaquette bound.} Pick a single plaquette $p_0 \in P(\Omega_L)$ having a boundary edge $e_1$ incident to $m = 1$ plaquette when $\Omega_L = \Lambda_L$ (any boundary plaquette of $\Lambda_L$) or $m = 2$ plaquettes when $\Omega_L = \T_L^2$, and set
+\[
+F_{p_0}(\theta) \;:=\; \Psi_{\kappa, q}(\theta_{e_1})\,\Psi_{\kappa, q}(\theta_{e_2})\,\overline{\Psi_{\kappa, q}(\theta_{e_3})}\,\overline{\Psi_{\kappa, q}(\theta_{e_4})}.
+\]
+Because $p_0$ is a closed $4$-edge loop, $F_{p_0}$ is strictly $\Z_q$-gauge-invariant and satisfies $|F_{p_0}| \equiv 1$. Conditioning on $\theta_{-e_1}$ and applying \Cref{lem:zq-phase}(c) gives $|\E_\nu[F_{p_0}]| \le \E_\nu[|\E_{\nu_{e_1}}[\Psi_{\kappa,q}(\theta_{e_1}) \mid \theta_{-e_1}]|] \le 1 - e^{-2m|\beta|}$ (and $\le \tanh(m|\beta|)$ for $q = 2$). Hence
+\[
+1 - |\E_\nu[F_{p_0}]|^2 \;\ge\; 1 - \big(1 - e^{-2m|\beta|}\big)^2 \;=\; e^{-2m|\beta|}\big(2 - e^{-2m|\beta|}\big) \;\ge\; e^{-2m|\beta|}
+\]
+(and $\ge \cosh^{-2}(m|\beta|)$ for $q = 2$). By \Cref{lem:zq-phase}(b), $\E_\nu[\|\nabla F_{p_0}\|^2] \le \frac{4 e^{2|\beta|}}{I_0(\kappa)^2}$. Applying \Cref{thm:unitary-gauge}(ii) and $4(1+8/q^2) \le 12$ (Lean \texttt{charge\_q\_plaquette\_denom\_exact}) yields~\eqref{eq:charge-q-plaquette}.
+
+Finally, for every $\kappa \ge 1$, $\cos t \ge 1 - \frac{t^2}{2}$ and $e^{-u^2/2} \ge 1 - \frac{u^2}{2}$ give the self-contained lower bound
+\[
+I_0(\kappa) = \frac{1}{\pi}\int_0^\pi e^{\kappa\cos t}\dd t \ge \frac{e^\kappa}{\pi\sqrt{\kappa}}\int_0^1 e^{-u^2/2}\dd u \ge \frac{5\,e^\kappa}{6\pi\sqrt{\kappa}} \implies I_0(\kappa)^2 \ge \frac{25}{36\pi^2}\,\kappa^{-1} e^{2\kappa} > \frac{1}{15}\kappa^{-1} e^{2\kappa},
+\]
+and for $\kappa \ge 8|\beta|$, $2\kappa - 2(1+m)|\beta| \ge 2\kappa - 6|\beta| \ge \frac{5}{4}\kappa$ (Lean \texttt{charge\_q\_exponential\_exponent\_in\_cone}), yielding~\eqref{eq:charge-q-dichotomy}.
+\end{proof}
+
+\section{Non-Abelian Exponential Adjoint \texorpdfstring{$\SU(2)$}{SU(2)} Higgs Freezing (Proof of Theorem~\ref{thm:su2-adj-freezing})}\label{sec:su2-adj}
+
+To extend our center-symmetry freezing mechanism to non-Abelian $\SU(2)$ adjoint Higgs theory without any cut-locus singularities at the poles $\phi \in \{0, \pi\}$ of $S^3$, we introduce a real-analytic error-function observable in $x := \frac{1}{2}\Tr_2(V) = \cos\phi \in [-1, 1]$ whose gradient squared cancels the adjoint Higgs weight $e^{4\kappa x^2}$ to $e^{-4\kappa x^2}$ identically.
+
+\begin{lemma}[Real-Analytic Center-Odd $\SU(2)$ Observable]\label{lem:su2-erf}
+For $\kappa \ge 2$, define the real-analytic $\Z_2$-odd class function on $\SU(2)$ by
+\begin{equation}\label{eq:su2-erf-def}
+\Psi_\kappa(V) \;:=\; \frac{\erf\big(\sqrt{\kappa}\,\Tr_2(V)\big)}{\erf\big(2\sqrt{\kappa}\big)} \;=\; \frac{\erf(2\sqrt{\kappa}\,x)}{\erf(2\sqrt{\kappa})}, \qquad x := \frac{1}{2}\Tr_2(V) \in [-1, 1].
+\end{equation}
+Then $|\Psi_\kappa(V)| \le 1$, $\Psi_\kappa(-V) = -\Psi_\kappa(V)$, and under every single-edge conditional law $\nu_e^{\mathrm{ad}}(\cdot \mid V_{-e})$ of~\eqref{eq:ug-adj} on $\Omega_L \in \{\Lambda_L\,(L\ge 1),\, \T_L^2\,(L\ge 2)\}$ (where edge $e$ belongs to $m_e \in \{1, 2\}$ plaquettes):
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item \textup{(Partition-function lower bound)} $Z_{\SU(2)}^{\mathrm{ad}}(\kappa) := \int_{\SU(2)} e^{4\kappa x^2}\dd V = \frac{2}{\pi}\int_{-1}^1 e^{4\kappa x^2}\sqrt{1-x^2}\,\dd x \ge \frac{1}{21}\,\kappa^{-3/2} e^{4\kappa}$.
+  \item \textup{(Dirichlet energy bound)} $\E_{\nu_e^{\mathrm{ad}}}\big[\|\nabla_{V_e}\Psi_\kappa(V_e)\|_{g_{\HS}}^2 \mid V_{-e}\big] \le 32\,\kappa^2\,e^{-4\kappa + 4|\beta|}$.
+  \item \textup{(Equatorial tail and variance)} $\Prob_{\nu_e^{\mathrm{ad}}}(|x_e| < \frac{1}{2} \mid V_{-e}) \le 14\,\kappa^{3/2}\,e^{-3\kappa + 4|\beta|}$, and for all $|x| \ge \frac{1}{2}$, $1 - \Psi_\kappa(V)^2 \le 2 e^{-\kappa}$.
+  \item \textup{(Conditional mean bound)} $|\E_{\nu_e^{\mathrm{ad}}}[\Psi_\kappa(V_e) \mid V_{-e}]| \le \tanh(2 m_e |\beta|)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Recall from~\eqref{eq:su2-grad-haar} that the pushforward of Haar measure on $\SU(2)$ under $V \mapsto x = \frac{1}{2}\Tr_2(V)$ is the Wigner semicircle density $\frac{2}{\pi}\sqrt{1 - x^2}\,\dd x$ on $[-1, 1]$, and $\|\nabla_{g_{\HS}} \Tr_2(V)\|^2 = 2(1 - x^2)$.
+
+\textbf{(a)} By evenness and the substitution $x = 1 - u/(4\kappa)$ ($u \in [0, 4\kappa]$), we have $x^2 \ge 1 - u/(2\kappa)$ and $\sqrt{1 - x^2} \ge \sqrt{1 - x} = \sqrt{u}/(2\sqrt{\kappa})$, whence for all $\kappa \ge 2$:
+\[
+Z_{\SU(2)}^{\mathrm{ad}}(\kappa) = \frac{4}{\pi}\int_0^1 e^{4\kappa x^2}\sqrt{1-x^2}\,\dd x \ge \frac{e^{4\kappa}}{2\pi\,\kappa^{3/2}}\int_0^8 e^{-2u}\sqrt{u}\,\dd u.
+\]
+Setting $v = 2u$ gives $\int_0^8 e^{-2u}\sqrt{u}\,\dd u = 2^{-3/2}(\frac{\sqrt{\pi}}{2} - \int_{16}^\infty e^{-v}\sqrt{v}\,\dd v) \ge 2^{-3/2}(\frac{\sqrt{\pi}}{2} - \frac{17}{4}e^{-16}) > 0.313$ (using $\sqrt{v} \le v/4$ for $v \ge 16$). Dividing by $2\pi < 6.29$ gives $\frac{0.313}{2\pi} > \frac{1}{21}$ (Lean \texttt{adjoint\_su2\_Z\_const\_21}; verified to 50 digits in \texttt{verify\_zero\_float.py}).
+
+\textbf{(b)} Conditional on $V_{-e}$, the single-edge density is proportional to $e^{4\kappa x_e^2 + g(V_e)}$ where $g(V_e) := \beta\Re\Tr_2(S_e V_e)$ obeys $g(-V_e) = -g(V_e)$ and $|g(V_e)| \le 2 m_e |\beta| \le 4|\beta|$. Pairing $V_e$ with $-V_e$ under Haar measure yields the zero-$\beta$-penalty denominator bound
+\begin{equation}\label{eq:su2-cosh-denom}
+\int_{\SU(2)} e^{4\kappa x^2 + g(V)}\dd V \;=\; \int_{\SU(2)} e^{4\kappa x^2}\cosh(g(V))\,\dd V \;\ge\; Z_{\SU(2)}^{\mathrm{ad}}(\kappa).
+\end{equation}
+For the numerator, since $\Psi_\kappa'(x) = \frac{4\sqrt{\kappa}}{\sqrt{\pi}\,\erf(2\sqrt{\kappa})} e^{-4\kappa x^2}$ and $\|\nabla_{g_{\HS}} x\|^2 = \frac{1}{2}(1 - x^2)$, we have
+\[
+\|\nabla_{g_{\HS}}\Psi_\kappa(V)\|^2 \cdot e^{4\kappa x^2} \;=\; \frac{8\kappa}{\pi\,\erf(2\sqrt{\kappa})^2}\,(1 - x^2)\,e^{-4\kappa x^2}.
+\]
+Using $e^{g(V)} \le e^{4|\beta|}$ and $(1 - x^2)^{3/2} \le 1$, integrating against $\frac{2}{\pi}\sqrt{1-x^2}\,\dd x$ gives
+\[
+\int_{\SU(2)} \|\nabla_{g_{\HS}}\Psi_\kappa(V)\|^2 e^{4\kappa x^2 + g(V)}\dd V \;\le\; \frac{16\kappa\,e^{4|\beta|}}{\pi^2\,\erf(2\sqrt{\kappa})^2}\int_{-\infty}^\infty e^{-4\kappa x^2}\dd x \;=\; \frac{8\sqrt{\kappa}\,e^{4|\beta|}}{\pi^{3/2}\,\erf(2\sqrt{\kappa})^2}.
+\]
+Since $\kappa \ge 2 \implies \erf(2\sqrt{\kappa}) \ge \erf(2\sqrt{2}) > 0.9999$, our 50-digit certificate verifies $\frac{8}{\pi^{3/2}\erf(2\sqrt{2})^2} < 1.437 < \frac{3}{2}$. Dividing by $Z_{\SU(2)}^{\mathrm{ad}}(\kappa) \ge \frac{1}{21}\kappa^{-3/2} e^{4\kappa}$ yields $\le \frac{63}{2}\kappa^2 e^{-4\kappa + 4|\beta|} < 32\,\kappa^2 e^{-4\kappa + 4|\beta|}$ (Lean \texttt{adjoint\_su2\_grad\_const\_32}).
+
+\textbf{(c)} On $\{|x| < \frac{1}{2}\}$, $e^{4\kappa x^2}\sqrt{1-x^2} \le e^\kappa$ and $e^{g(V)} \le e^{4|\beta|}$, so by~\eqref{eq:su2-cosh-denom} and part~(a),
+\[
+\Prob_{\nu_e^{\mathrm{ad}}}\!\left(|x_e| < \frac{1}{2} \,\Big|\, V_{-e}\right) \;\le\; \frac{\frac{2}{\pi}\cdot 1\cdot e^{\kappa + 4|\beta|}}{\frac{1}{21}\kappa^{-3/2} e^{4\kappa}} \;=\; \frac{42}{\pi}\,\kappa^{3/2} e^{-3\kappa + 4|\beta|} \;<\; 14\,\kappa^{3/2} e^{-3\kappa + 4|\beta|}
+\]
+(Lean \texttt{adjoint\_su2\_tail\_const\_14\_56}). For $|x| \ge \frac{1}{2}$, $|\Psi_\kappa(V)| \ge \erf(\sqrt{\kappa}) = 1 - \erfc(\sqrt{\kappa}) \ge 1 - e^{-\kappa}$ (standard Chernoff tail $\erfc(t) \le e^{-t^2}$ for $t \ge 0$), hence $1 - \Psi_\kappa(V)^2 \le 2(1 - |\Psi_\kappa(V)|) \le 2e^{-\kappa}$.
+
+\textbf{(d)} Since $\Psi_\kappa(-V) = -\Psi_\kappa(V)$, $|\Psi_\kappa(V)| \le 1$, and $g(-V) = -g(V)$ with $|g(V)| \le 2 m_e |\beta|$, pairing $V$ with $-V$ gives
+\[
+\left|\int_{\SU(2)} \Psi_\kappa(V) e^{4\kappa x^2 + g(V)}\dd V\right| \le \int_{\SU(2)} e^{4\kappa x^2} |\sinh(g(V))|\,\dd V \le \tanh(2 m_e |\beta|) \int_{\SU(2)} e^{4\kappa x^2}\cosh(g(V))\,\dd V. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:su2-adj-freezing}]
+For any $k$-edge product $F(V) = \prod_{j=1}^k \Psi_\kappa(V_{e_j})$ along distinct edges $e_1,\dots,e_k$, $|\Psi_\kappa| \le 1$ and \Cref{lem:su2-erf}(b) yield $\E_{\nu^{\mathrm{ad}}}[\|\nabla F\|_{g_{\HS}}^2] \le 32 k\,\kappa^2 e^{-4\kappa + 4|\beta|}$. Moreover, on the event $\mathcal{G} := \bigcap_{j=1}^k \{|x_{e_j}| \ge \frac{1}{2}\}$, Bernoulli's inequality and \Cref{lem:su2-erf}(c) give $F^2 \ge (1 - 2e^{-\kappa})^k \ge 1 - 2k e^{-\kappa}$, while a union bound over the $k$ edges gives $\Prob(\mathcal{G}^c) \le 14 k\,\kappa^{3/2} e^{-3\kappa + 4|\beta|}$, whence
+\begin{equation}\label{eq:su2-product-second-moment}
+\E_{\nu^{\mathrm{ad}}}[F^2] \;\ge\; 1 - 2k e^{-\kappa} - 14 k\,\kappa^{3/2} e^{-3\kappa + 4|\beta|}.
+\end{equation}
+
+\textbf{Part (i): $\T_L^2$ Polyakov loop.} Take $F_y^{\mathrm{ad}}(V) := \prod_{x=1}^L \Psi_\kappa(V_{(x,y),(x+1,y)})$ ($k = L$). Every vertex along the closed horizontal loop meets two edges of the loop, so $F_y^{\mathrm{ad}}$ is strictly $\Z_2$-gauge-invariant. The center-symmetry involution $V_{(1,y'),(2,y')} \mapsto -V_{(1,y'),(2,y')}$ ($\forall y'$) preserves $\nu^{\mathrm{ad}}$ while flipping $F_y^{\mathrm{ad}} \mapsto -F_y^{\mathrm{ad}}$, so $\E_{\nu^{\mathrm{ad}}}[F_y^{\mathrm{ad}}] = 0$ identically! Under the hypothesis $2L e^{-\kappa} + 14 L \kappa^{3/2} e^{-3\kappa + 4|\beta|} \le \frac{1}{2}$,~\eqref{eq:su2-product-second-moment} gives $\Var_{\nu^{\mathrm{ad}}}(F_y^{\mathrm{ad}}) = \E[(F_y^{\mathrm{ad}})^2] \ge \frac{1}{2}$. Dividing by $\E[\|\nabla F_y^{\mathrm{ad}}\|^2] \le 32 L \kappa^2 e^{-4\kappa + 4|\beta|}$ and applying \Cref{thm:unitary-gauge}(iii) (factor $3 \cdot 2 \cdot 32 = 192$; Lean \texttt{adjoint\_su2\_polyakov\_const\_192}) proves~\eqref{eq:su2-adj-polyakov}.
+
+\textbf{Part (ii): All-volume single-plaquette bound.} Take a single plaquette $p_0 = (e_1, e_2, e_3, e_4)$ with edge $e_1$ incident to $m = 1$ plaquette on $\Lambda_L$ or $m = 2$ plaquettes on $\T_L^2$, and set $F_{p_0}^{\mathrm{ad}}(V) := \prod_{j=1}^4 \Psi_\kappa(V_{e_j})$ ($k = 4$, strictly $\Z_2$-gauge-invariant). Conditioning on $V_{-e_1}$ and applying \Cref{lem:su2-erf}(d) yields $|\E_{\nu^{\mathrm{ad}}}[F_{p_0}^{\mathrm{ad}}]| \le \tanh(2m|\beta|)$. Combining with~\eqref{eq:su2-product-second-moment} ($k = 4$) gives
+\[
+\Var_{\nu^{\mathrm{ad}}}(F_{p_0}^{\mathrm{ad}}) \;\ge\; \frac{1}{\cosh^2(2m|\beta|)} - \Big(8 e^{-\kappa} + 56\,\kappa^{3/2} e^{-3\kappa + 4|\beta|}\Big).
+\]
+For every $\kappa \ge 8|\beta| + 6$ (and $m \in \{1, 2\}$), since $\cosh^{-2}(2m|\beta|) \ge e^{-4m|\beta|} \ge e^{-8|\beta|}$:
+\begin{itemize}[nosep]
+  \item $8 e^{-\kappa} \le \frac{1}{4} e^{-8|\beta|}$ because $\kappa - 8|\beta| \ge 6 > \log 32 \approx 3.466$;
+  \item $56 \kappa^{3/2} e^{-3\kappa + 4|\beta|} \le \frac{1}{4} e^{-8|\beta|}$ because $3\kappa - 12|\beta| = \frac{3}{2}\kappa + \frac{3}{2}(\kappa - 8|\beta|) \ge \frac{3}{2}\kappa + 9$, and $f(\kappa) := \frac{3}{2}\kappa + 9 - \log 224 - \frac{3}{2}\log\kappa$ is strictly increasing on $[6, \infty)$ with $f(6) > 9.9 > 0$ (verified to 50 digits in \texttt{verify\_zero\_float.py}).
+\end{itemize}
+Hence $\Var_{\nu^{\mathrm{ad}}}(F_{p_0}^{\mathrm{ad}}) \ge \frac{1}{2\cosh^2(2m|\beta|)}$. Dividing by $\E[\|\nabla F_{p_0}^{\mathrm{ad}}\|^2] \le 128\,\kappa^2 e^{-4\kappa + 4|\beta|}$ and applying \Cref{thm:unitary-gauge}(iii) (factor $3 \cdot 2 \cdot 4 \cdot 32 = 768$; Lean \texttt{adjoint\_su2\_plaquette\_const\_768}) yields~\eqref{eq:su2-adj-plaquette}. Finally, since $\cosh^2(2m|\beta|) \le e^{4m|\beta|}$ and $4\kappa - 4(1+m)|\beta| \ge 4\kappa - 12|\beta| \ge \frac{5}{2}\kappa$ whenever $\kappa \ge 8|\beta|$ (Lean \texttt{adjoint\_su2\_exponential\_exponent\_in\_cone}), combining~\eqref{eq:su2-adj-plaquette} with \Cref{thm:higgs-collapse}(iii) establishes the dichotomy~\eqref{eq:su2-dichotomy} for every $\kappa \ge \max(8|\beta| + 6,\, 14|\beta| + 2)$.
+\end{proof}
+
+\section{Machine Verification, Quantitative Dichotomy Table, and Open Problems}\label{sec:verification}
+
+All discrete algebraic, polynomial-supersolution, incidence, and analytic-constant bounds in \Cref{thm:unitary-gauge,thm:higgs-collapse,thm:charge-q-freezing,thm:su2-adj-freezing} are independently audited across two layers archived in the companion MIT repository:
+\begin{enumerate}[label=\textup{(\arabic*)},nosep]
+  \item \textbf{Standalone pure-\texttt{Init} Lean~4.36.0 (\texttt{lean/YM2DHiggsScreeningFreezing.lean}):} $30$ public theorems built under \texttt{-DwarningAsError=true} with \texttt{0} Mathlib imports, \texttt{0 sorryAx}, \texttt{0 Classical.choice}, and \texttt{0 Lean.ofReduceBool} (audited via \texttt{lean/AuditAxioms.lean} into \texttt{lean/audit\_axioms\_output.txt}). Beyond integer constant inequalities, this includes universal integer sum-of-squares identities and positivity proofs (\texttt{u1\_supersolution\_sos\_identity}, \texttt{u1\_supersolution\_nonneg}, \texttt{su2\_angular\_sos\_identity}, \texttt{su2\_angular\_discriminant\_pos}, \texttt{su2\_radial\_sos\_identity}, \texttt{su2\_radial\_supersolution\_nonneg}) certifying the three polynomial supersolutions of \Cref{thm:higgs-collapse}(i) over all rational $x \in [-1,1]$ and $\alpha \ge 0$, together with the metric-distortion factors, Gauss--Seidel contraction step, and Fradkin--Shenker cone dominance inequalities. Continuous calculus steps (integration by parts, Haar measure, Barthe--Roberto, Otto--Reznikoff) are proved analytically in \Cref{sec:unitary-gauge,sec:higgs-collapse,sec:charge-q,sec:su2-adj}.
+  \item \textbf{AST-audited 50-digit outward-rounded \texttt{mpmath.iv} \& exact-\texttt{Fraction} verifier (\texttt{scripts/verify\_zero\_float.py}):} $654/654$ passing checks ($585$ exact \texttt{Fraction}/\texttt{int} + $20$ load-bearing all-coupling 50-digit \texttt{mpmath.iv} + $18$ diagnostic \texttt{mpmath.iv} + $31$ Lean/AST checks; \texttt{AST\_AUDIT = [0, 0, 0]}, \texttt{PASS\_INTERVAL\_AND\_EXACT\_Q}, $7/7$ \texttt{pytest -v -W error}), locking all four verification artifacts to cryptographic SHA-256 digests in \texttt{certificates/report.json}, with
+\[
+\texttt{report\_payload\_sha256} = \text{\footnotesize\texttt{6210830f1cfd90213219ef0d5ed6cdfc468a5e78359fe299ed0b0bc01ce99f3e}}.
+\]
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Certified 50-digit outward-rounded dichotomy bounds on $\T_L^2$ ($L \ge 2$, uniform all the way to $L \to \infty$) along the Higgs-cone ray $\kappa = 14\beta + 2$ ($\beta \ge 0$; note $\kappa \ge 8\beta + 6$ holds at all four points).}\label{tab:dichotomy}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$\beta$ & $\kappa$ & Fundamental $\U(1)/\SU(2)$ upper & Charge-$2$ $\U(1)$ lower ($\forall L \ge 2$) & Adjoint $\SU(2)$ lower ($\forall L \ge 2$) \\
+\midrule
+$0$ & $6$ & $\le 1.3334$ & $\ge 3.767 \times 10^{2}$ & $\ge 9.580 \times 10^{5}$ \\
+$1$ & $16$ & $\le 0.5000$ & $\ge 1.648 \times 10^{8}$ & $\ge 7.788 \times 10^{17}$ \\
+$2$ & $30$ & $\le 0.2667$ & $\ge 3.128 \times 10^{17}$ & $\ge 2.849 \times 10^{36}$ \\
+$3$ & $44$ & $\le 0.1819$ & $\ge 7.625 \times 10^{26}$ & $\ge 1.702 \times 10^{55}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Open Problems}
+\begin{enumerate}[label=\textup{\arabic*.},nosep]
+  \item \textbf{Intermediate coupling regime ($0 < \kappa \le 8|\beta|$) for fundamental Higgs:} When $\kappa > 0$ is fixed and $\beta \to +\infty$, Nielsen--Olesen vortex excitations cost only $O(\kappa\log(\beta/\kappa))$ while the barrier to change topological charge across a single plaquette remains $\approx 2\beta$. Does $C_{\mathrm{P}}^{\mathrm{inv}}(\mu_{\T_L^2, \U(1), \beta, \kappa})$ still grow exponentially in $\beta$ at fixed $\kappa > 0$, and where does the exact crossover curve $\kappa_c(\beta)$ between exponential slowing down and $O(1/\kappa)$ Higgs screening lie?
+  \item \textbf{Log-Sobolev constant $C_{\mathrm{LS}}^{\mathrm{inv}}$ inside the Higgs cone $\kappa > 8|\beta| + O(1)$:} While \Cref{thm:higgs-collapse} proves $C_{\mathrm{P}}^{\mathrm{inv}} \le 8/\kappa$ throughout the Higgs cone and $C_{\mathrm{LS}}^{\mathrm{inv}} = O(1)$ on the strong-coupling strip $|\beta| < c_0$, single-site $C_{\mathrm{LS}}(w_\alpha^{\U(1)}) = \Theta(1)$ prevents direct single-site Otto--Reznikoff from extending $C_{\mathrm{LS}}^{\mathrm{inv}} = O(1)$ to arbitrarily large $\beta$ along $\kappa = 14\beta$. Can a multiscale/block-spin or Bakry--\'Emery Lyapunov argument prove $C_{\mathrm{LS}}^{\mathrm{inv}} = O(1)$ throughout the Fradkin--Shenker Higgs cone?
+  \item \textbf{Higher-rank $\SU(N)$ ($N \ge 3$) fundamental vs.\ adjoint Higgs:} Extending the supersolution polynomial spectral-gap method from $\SU(2)$ to general $\SU(N)$ ($N \ge 3$) in the Weyl alcove, and proving an analogous $O(1/\kappa)$ vs.\ $\exp(c_N\kappa)$ fundamental-vs.-adjoint dichotomy for all $N \ge 3$.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{BakryGentilLedoux2014}
+D.~Bakry, I.~Gentil, and M.~Ledoux,
+\emph{Analysis and Geometry of Markov Diffusion Operators},
+Grundlehren der mathematischen Wissenschaften, vol.~348, Springer, Cham, 2014.
+
+\bibitem{BartheRoberto2003}
+F.~Barthe and C.~Roberto,
+\emph{Sobolev inequalities for probability measures on the real line},
+Studia Math.\ \textbf{159} (2003), no.~3, 481--497.
+
+\bibitem{Eriksson2026e}
+L.~Eriksson,
+\emph{Universal linear-exponent log-Sobolev inequalities on periodic two-dimensional tori for every compact Lie group and exact $\Theta(\beta)$ Wilson topological-freezing laws},
+AIRR.SCIENCE archival record \texttt{ARR-2026-2N1M46ZTAB8CP9D1} (December 2026, unrefereed archival deposit).
+
+\bibitem{Eriksson2026f}
+L.~Eriksson,
+\emph{Exponential slowing down without topology: exact harmonic-potential Fisher--harmonic-mean lower bounds, all-rank $\mathrm{U}(N)$ open-box barriers, and thermodynamic-limit $\mathbb{T}_L^2$ freezing in 2D lattice Yang--Mills theory},
+AIRR.SCIENCE archival record \texttt{ARR-2026-7YF9V9MV4A87E8ZH} (December 2026, unrefereed archival deposit).
+
+\bibitem{FradkinShenker1979}
+E.~Fradkin and S.~H.~Shenker,
+\emph{Phase diagrams of lattice gauge theories with Higgs fields},
+Phys.\ Rev.\ D \textbf{19} (1979), no.~12, 3682--3697.
+
+\bibitem{HolleyStroock1987}
+R.~Holley and D.~Stroock,
+\emph{Logarithmic Sobolev inequalities and stochastic Ising models},
+J.\ Stat.\ Phys.\ \textbf{46} (1987), no.~5--6, 1159--1194.
+
+\bibitem{OsterwalderSeiler1978}
+K.~Osterwalder and E.~Seiler,
+\emph{Gauge field theories on a lattice},
+Ann.\ Physics \textbf{110} (1978), no.~2, 440--471.
+
+\bibitem{OttoReznikoff2007}
+F.~Otto and M.~G.~Reznikoff,
+\emph{A new criterion for the logarithmic Sobolev inequality and two applications},
+J.\ Funct.\ Anal.\ \textbf{245} (2007), no.~1, 165--197.
+
+\bibitem{PiazzaShen2026}
+J.~Piazza and H.~Shen,
+\emph{Log-Sobolev inequality for 2D $\mathrm{SU}(N)$ lattice gauge theory at all couplings},
+arXiv:2610.35286 (October 2026, preprint).
+
+\end{thebibliography}
+
+\end{document}

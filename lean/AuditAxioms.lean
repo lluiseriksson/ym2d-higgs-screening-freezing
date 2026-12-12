@@ -1,0 +1,34 @@
+import YM2DHiggsScreeningFreezing
+
+open YM2DHiggsScreeningFreezing
+
+#print axioms open_box_edge_handshaking
+#print axioms torus_degree_handshaking
+#print axioms general_graph_distortion_2d
+#print axioms charge_q_distortion_exact_q1_q2
+#print axioms charge_q_distortion_bound
+#print axioms adjoint_su2_distortion_exact
+#print axioms cross_hessian_row_multiplicity
+#print axioms torus_L2_cross_hessian_sum
+#print axioms u1_supersolution_sos_identity
+#print axioms u1_supersolution_nonneg
+#print axioms su2_angular_sos_identity
+#print axioms su2_angular_discriminant_pos
+#print axioms su2_radial_sos_identity
+#print axioms su2_radial_supersolution_nonneg
+#print axioms su2_radial_beats_angular
+#print axioms fradkin_shenker_u1_cone_contraction
+#print axioms fradkin_shenker_u1_half_contraction
+#print axioms fradkin_shenker_su2_cone_contraction
+#print axioms fradkin_shenker_su2_half_contraction
+#print axioms gauss_seidel_stein_rosenberg_step
+#print axioms sum_sq_le_sq_sum
+#print axioms strong_coupling_lsi_strip_threshold
+#print axioms charge_q_plaquette_denom_exact
+#print axioms charge_q_exponential_exponent_in_cone
+#print axioms adjoint_su2_Z_const_21
+#print axioms adjoint_su2_grad_const_32
+#print axioms adjoint_su2_polyakov_const_192
+#print axioms adjoint_su2_plaquette_const_768
+#print axioms adjoint_su2_exponential_exponent_in_cone
+#print axioms adjoint_su2_tail_const_14_56
